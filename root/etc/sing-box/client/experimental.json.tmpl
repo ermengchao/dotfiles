@@ -3,7 +3,7 @@
     "cache_file": {
       "enabled": true,
       "store_fakeip": true,
-      "path": "/var/cache/sing-box/cache.db"
+      "path": "/var/lib/sing-box/cache.db"
     },
     "clash_api": {
       "external_controller": "[::]:{{ .ports.clash_api }}",
@@ -15,7 +15,7 @@
       "access_control_allow_private_network": true,
       "external_ui": "/var/cache/sing-box/ui",
       "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
-      "external_ui_download_detour": "🌐 Proxy"
+      "external_ui_download_detour": "Proxy"
     }
   }
 }

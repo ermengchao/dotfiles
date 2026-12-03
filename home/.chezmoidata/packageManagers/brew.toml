@@ -217,7 +217,6 @@ casks = [
   "hammerspoon",
   "homebrew-app",
   "karabiner-elements",
-  "notchnook",
   "notion",
   "stats",
   "surge",

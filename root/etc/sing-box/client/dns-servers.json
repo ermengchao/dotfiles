@@ -13,11 +13,6 @@
         "type": "local"
       },
       {
-        "tag": "dns-tailnet",
-        "type": "tailscale",
-        "endpoint": "Tailnet"
-      },
-      {
         "tag": "dns-fakeip",
         "type": "fakeip",
         "inet4_range": "198.18.0.0/15",
@@ -29,23 +24,14 @@
         "server": "cloudflare-dns.com",
         "path": "/dns-query",
         "domain_resolver": "dns-local",
-        "detour": "🌐 Proxy"
-      },
-      {
-        "tag": "doh-cloudflare-direct",
-        "type": "https",
-        "server": "cloudflare-dns.com",
-        "path": "/dns-query",
-        "domain_resolver": "dns-local",
-        "detour": "🟢 Direct"
+        "detour": "Proxy"
       },
       {
         "tag": "doh-aliyun",
         "type": "https",
         "server": "dns.alidns.com",
         "path": "/dns-query",
-        "domain_resolver": "dns-local",
-        "detour": "🟢 Direct"
+        "domain_resolver": "dns-local"
       }
     ]
   }

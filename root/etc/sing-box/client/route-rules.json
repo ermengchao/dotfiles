@@ -2,64 +2,30 @@
   "route": {
     "rules": [
       {
-        "ip_cidr": [
-          "10.10.10.65/32"
-        ],
-        "action": "reject",
-        "method": "drop"
-      },
-      {
-        "port": 53,
-        "action": "hijack-dns"
-      },
-      {
-        "action": "sniff"
-      },
-      {
-        "protocol": "dns",
-        "action": "hijack-dns"
-      },
-      {
-        "domain_regex": [
-          "^.+\\.proxy\\.er-meng\\.com$"
-        ],
-        "action": "route-options",
-        "override_address": "18.177.110.208"
-      },
-      {
-        "domain": "homeassistant.local",
-        "action": "route-options",
-        "override_address": "10.10.10.17"
-      },
-      {
-        "preferred_by": "Tailnet",
-        "outbound": "Tailnet"
-      },
-      {
         "clash_mode": "direct",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "clash_mode": "global",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "source_ip_cidr": [
           "10.10.10.17/32"
         ],
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "domain": "dns.alidns.com",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "domain": "cloudflare-dns.com",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "domain_suffix": "er-meng.com",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "rule_set": "advertising",
@@ -67,23 +33,23 @@
       },
       {
         "rule_set": "ai_chao",
-        "outbound": "🧠 AI"
+        "outbound": "AI"
       },
       {
         "rule_set": "claude",
-        "outbound": "🧠 AI"
+        "outbound": "AI"
       },
       {
         "rule_set": "copilot",
-        "outbound": "🧠 AI"
+        "outbound": "AI"
       },
       {
         "rule_set": "gemini",
-        "outbound": "🧠 AI"
+        "outbound": "AI"
       },
       {
         "rule_set": "openai",
-        "outbound": "🧠 AI"
+        "outbound": "AI"
       },
       {
         "rule_set": "direct_chao",
@@ -92,7 +58,7 @@
       },
       {
         "rule_set": "direct_chao",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "type": "logical",
@@ -110,7 +76,7 @@
       },
       {
         "rule_set": "download",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "type": "logical",
@@ -128,75 +94,75 @@
       },
       {
         "rule_set": "lan",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "rule_set": "game_chao",
-        "outbound": "🎮 Game"
+        "outbound": "Game"
       },
       {
         "rule_set": "game",
-        "outbound": "🎮 Game"
+        "outbound": "Game"
       },
       {
         "rule_set": "disney",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "netflix",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "hbo_usa",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "spotify",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "tiktok",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "youtube",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "youtube_music",
-        "outbound": "🎥 Media"
+        "outbound": "Media"
       },
       {
         "rule_set": "proxy_chao",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "amazon_cloud",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "apple_proxy",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "developer",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "github",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "google",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "icloud_private_relay",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "siri",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "reject_chao",
@@ -227,19 +193,19 @@
       },
       {
         "rule_set": "apple",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "rule_set": "china_max",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       },
       {
         "rule_set": "global",
-        "outbound": "🌐 Proxy"
+        "outbound": "Proxy"
       },
       {
         "rule_set": "geoip-cn",
-        "outbound": "🟢 Direct"
+        "outbound": "Direct"
       }
     ]
   }

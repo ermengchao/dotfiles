@@ -1,8 +1,3 @@
-{{ $os := .chezmoi.os -}}
-{{ if hasKey .chezmoi.osRelease "id" -}}
-{{   $os = .chezmoi.osRelease.id -}}
-{{ end -}}
-
 encryption = "age"
 format = "json"
 mode = "file"
@@ -57,7 +52,6 @@ email = "zhangchao050530@gmail.com"
 gitHostUrl = "https://github.com"
 tailnet = "taileee60e.ts.net"
 
-os = {{ $os | quote }}
 scriptDelay = 1
 
 [data.meta]
@@ -66,55 +60,7 @@ prettyHostname = {{ promptStringOnce . "meta.prettyHostname" "👀 Pretty hostna
 isRootNode = {{ promptBoolOnce . "meta.isRootNode" "☘️ Root device" false | toToml }}
 {{ $packageManagerList := list "brew" "apt" "dnf" "flatpak" "pacman" "paru" -}}
 packageManager = {{ promptMultichoiceOnce . "meta.packageManager" "📦 Package manager" $packageManagerList | toToml }}
-isProxyServer = {{ promptBoolOnce . "meta.isProxyServer" "🌐 Whether a proxy server" false | toToml }}
 
 [data.paths]
 rootSourceDir = "{{ .chezmoi.workingTree }}/root"
 media = "/Volumes/HDD/Media"
-
-[data.ports]
-# Reserved
-vnc = 5900
-proxy.http = 8080
-proxy.socks = 1080
-
-# Proxy
-yacd = 2000
-clash_api = 2001
-subscription = 2002
-
-proxy.shadowsocks = 2008
-proxy.vmess = 2009
-proxy.trojan = 2010
-proxy.snell = 2011
-proxy.naive = 2012
-proxy.tuic = 2013
-proxy.hysteria2 = 2014
-proxy.anytls = 2015
-proxy.vless = 2016
-proxy.shadowtls = 2443
-
-# Home Theater
-qbittorrent.webui = 3000
-qbittorrent.session = 3001
-transmission.rpc = 3002
-transmission.peer = 3003
-rtp2httpd = 3004
-cookie_cloud = 3005
-auto_bangumi = 3008
-movie_pilot.nginx_port = 3009
-movie_pilot.port = 3010
-
-# AI
-open_webui = 4000
-
-# FRP
-frp.server = 5000
-frp.web_server = 5001
-
-frp.iptv = 5004
-
-# Misc
-asf = 10000
-jm2epub = 10001
-syncclipboard_server = 10002

@@ -1,0 +1,27 @@
+{{ if eq .chezmoi.os "darwin" -}}
+# function brew
+#     command brew $argv
+#     set -l brew_status $status
+#
+#     if test $brew_status -ne 0; or not status is-interactive; or test "$argv[1]" != upgrade
+#         return $brew_status
+#     end
+#
+#     for arg in $argv[2..-1]
+#         switch $arg
+#             case -n --dry-run -h --help
+#                 return 0
+#         end
+#     end
+#
+#     /usr/bin/python3 ~/.local/share/repos/sync-brew-cache/sync-brew-cache.py \
+#         --batch --cleanup \
+#         --cache-dir (brew --cache) \
+#         --remote-cache-dir (brew --cache) \
+#         --min-mbps 10 \
+#         mac-mini
+#     or echo 'Homebrew upgrade succeeded, but cache synchronization failed.' >&2
+#
+#     return $brew_status
+# end
+{{ end -}}

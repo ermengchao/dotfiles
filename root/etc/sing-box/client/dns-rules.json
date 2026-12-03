@@ -2,38 +2,6 @@
   "dns": {
     "rules": [
       {
-        "domain_regex": [
-          "^.+\\.proxy\\.er-meng\\.com$"
-        ],
-        "query_type": "A",
-        "action": "predefined",
-        "answer": [
-          "*.proxy.er-meng.com. 60 IN A 18.177.110.208"
-        ]
-      },
-      {
-        "domain_regex": [
-          "^.+\\.proxy\\.er-meng\\.com$"
-        ],
-        "query_type": "AAAA",
-        "action": "predefined"
-      },
-      {
-        "preferred_by": "dns-hosts",
-        "action": "route",
-        "server": "dns-hosts"
-      },
-      {
-        "preferred_by": "dns-tailnet",
-        "action": "route",
-        "server": "dns-tailnet"
-      },
-      {
-        "domain_suffix": "taileee60e.ts.net",
-        "action": "route",
-        "server": "dns-tailnet"
-      },
-      {
         "domain_suffix": [
           "arpa",
           "local"
@@ -42,26 +10,9 @@
         "server": "dns-local"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "clash_mode": "direct"
-          },
-          {
-            "rule_set": [
-              "china_max_dns",
-              "direct_chao"
-            ]
-          }
-        ],
-        "action": "route",
-        "server": "doh-aliyun"
-      },
-      {
         "clash_mode": "direct",
         "action": "route",
-        "server": "doh-cloudflare-direct"
+        "server": "doh-aliyun"
       },
       {
         "type": "logical",

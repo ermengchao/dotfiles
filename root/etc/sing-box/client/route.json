@@ -5,6 +5,6 @@
     "default_domain_resolver": {
       "server": "doh-cloudflare"
     },
-    "final": "🐟 Final"
+    "final": "Final"
   }
 }

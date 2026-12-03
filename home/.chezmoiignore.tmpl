@@ -21,10 +21,6 @@
 
 {{ else -}}
 
-{{   if not .meta.isProxyServer -}}
-.local/share/subscriptions
-{{   end -}}
-
 {{   if not .meta.isRootNode -}}
 .config/ghostty
 .config/marimo

@@ -1,0 +1,25 @@
+{
+  "outbounds": [
+    {
+      "tag": "Mac mini",
+      "type": "snell",
+      "version": 6,
+      "server": "mac-mini.taileee60e.ts.net",
+      "server_port": {{ .ports.proxy.snell }},
+      "psk": {{ onepasswordRead "op://Development/Proxy/snell/password" | quote }},
+      "mode": "default",
+      "reuse": true,
+      "detour": "Tailnet",
+      "domain_resolver": "dns-tailnet"
+    },
+    {
+      "tag": "Exit Node",
+      "type": "selector",
+      "outbounds": [
+        "Tailnet",
+        "Mac mini"
+      ],
+      "default": "Tailnet"
+    }
+  ]
+}

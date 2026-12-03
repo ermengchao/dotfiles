@@ -9,7 +9,6 @@ command -q timeout; or exit 0
 
 set -l patch "$(git diff --cached --no-ext-diff --no-textconv --no-color --)"; or exit 0
 test -n "$patch"; or exit 0
-test (string length -- "$patch") -le 12000; or exit 0
 
 set -l raw "$(
     printf '%s\n' "$patch" |
