@@ -2,12 +2,39 @@
   "dns": {
     "rules": [
       {
+        "domain_regex": [
+          "^.+\\.proxy\\.er-meng\\.com$"
+        ],
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "*.proxy.er-meng.com. 60 IN A 18.177.110.208"
+        ]
+      },
+      {
+        "domain_regex": [
+          "^.+\\.proxy\\.er-meng\\.com$"
+        ],
+        "query_type": "AAAA",
+        "action": "predefined"
+      },
+      {
+        "preferred_by": "dns-hosts",
+        "action": "route",
+        "server": "dns-hosts"
+      },
+      {
         "domain_suffix": [
           "arpa",
           "local"
         ],
         "action": "route",
         "server": "dns-local"
+      },
+      {
+        "domain_suffix": "taileee60e.ts.net",
+        "action": "route",
+        "server": "dns-tailnet"
       },
       {
         "clash_mode": "direct",

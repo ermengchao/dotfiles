@@ -10,7 +10,7 @@ require('mini.ai').setup {
     around_next = 'aa',
     inside_next = 'ii',
   },
-  n_lines = 500,
+  n_lines = 1024,
 }
 
 require('mini.surround').setup()

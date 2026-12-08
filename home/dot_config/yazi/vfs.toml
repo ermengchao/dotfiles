@@ -1,0 +1,21 @@
+[sftp.apne1-01]
+host = "apne1-01.proxy.er-meng.com"
+user = "chao"
+port = 22
+
+[sftp.arch]
+host = "arch.taileee60e.ts.net"
+user = "chao"
+port = 22
+
+[sftp.mac-mini]
+host = "mac-mini.taileee60e.ts.net"
+user = "chao"
+port = 22
+
+# OrbStack accepts direct SSH connections on its local listener.
+[sftp.orb]
+host = "127.0.0.1"
+user = "chao"
+port = 32222
+key_file = "~/.orbstack/ssh/id_ed25519"

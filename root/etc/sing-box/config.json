@@ -1,0 +1,597 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "hosts",
+        "tag": "dns-hosts",
+        "predefined": {
+          "homeassistant.local": "10.10.10.17"
+        }
+      },
+      {
+        "type": "local",
+        "tag": "dns-local"
+      },
+      {
+        "type": "fakeip",
+        "tag": "dns-fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fdfe::/18"
+      },
+      {
+        "type": "https",
+        "tag": "doh-cloudflare",
+        "detour": "Proxy",
+        "domain_resolver": "dns-local",
+        "server": "cloudflare-dns.com",
+        "path": "/dns-query"
+      },
+      {
+        "type": "https",
+        "tag": "doh-aliyun",
+        "domain_resolver": "dns-local",
+        "server": "dns.alidns.com",
+        "path": "/dns-query"
+      }
+    ],
+    "rules": [
+      {
+        "query_type": "A",
+        "domain_regex": "^.+\\.proxy\\.er-meng\\.com$",
+        "action": "predefined",
+        "answer": "*.proxy.er-meng.com.\t60\tIN\tA\t18.177.110.208"
+      },
+      {
+        "query_type": "AAAA",
+        "domain_regex": "^.+\\.proxy\\.er-meng\\.com$",
+        "action": "predefined"
+      },
+      {
+        "preferred_by": "dns-hosts",
+        "server": "dns-hosts"
+      },
+      {
+        "domain_suffix": "taileee60e.ts.net",
+        "server": "dns-tailnet"
+      },
+      {
+        "domain_suffix": [
+          "arpa",
+          "local"
+        ],
+        "server": "dns-local"
+      },
+      {
+        "clash_mode": "direct",
+        "server": "doh-aliyun"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "domain": "gslb.itv.jsinfo.net",
+            "domain_suffix": [
+              "xboxlive.com",
+              "stun.playstation.net",
+              "srv.nintendo.net",
+              "battlenet.com.cn",
+              "battlenet.com",
+              "blzstatic.cn",
+              "battle.net"
+            ],
+            "domain_regex": [
+              "^xbox\\..+\\.microsoft\\.com$",
+              "^.*proxy\\.er-meng\\.com$"
+            ]
+          },
+          {
+            "rule_set": [
+              "china_max_dns",
+              "direct_chao"
+            ]
+          }
+        ],
+        "server": "doh-aliyun"
+      },
+      {
+        "domain": "gslb.itv.jsinfo.net",
+        "domain_suffix": [
+          "xboxlive.com",
+          "stun.playstation.net",
+          "srv.nintendo.net",
+          "battlenet.com.cn",
+          "battlenet.com",
+          "blzstatic.cn",
+          "battle.net"
+        ],
+        "domain_regex": [
+          "^xbox\\..+\\.microsoft\\.com$",
+          "^.*proxy\\.er-meng\\.com$"
+        ],
+        "server": "doh-cloudflare"
+      },
+      {
+        "inbound": [
+          "socks-in",
+          "http-in",
+          "tun-in"
+        ],
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "dns-fakeip",
+        "rewrite_ttl": 30
+      },
+      {
+        "rule_set": [
+          "china_max_dns",
+          "direct_chao"
+        ],
+        "server": "doh-aliyun"
+      }
+    ],
+    "final": "doh-cloudflare",
+    "reverse_mapping": true
+  },
+  "ntp": {
+    "interval": "30m0s",
+    "server": "time.apple.com",
+    "server_port": 123
+  },
+  "http_clients": [
+    {
+      "tag": "ruleset-via-proxy",
+      "version": 2,
+      "detour": "Proxy"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_cidr": "10.10.10.65/32",
+        "action": "reject",
+        "method": "drop"
+      },
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "domain_regex": "^.+\\.proxy\\.er-meng\\.com$",
+        "action": "route-options",
+        "override_address": "18.177.110.208"
+      },
+      {
+        "domain": "homeassistant.local",
+        "action": "route-options",
+        "override_address": "10.10.10.17"
+      },
+      {
+        "domain_suffix": "taileee60e.ts.net",
+        "outbound": "Tailnet"
+      },
+      {
+        "ip_cidr": [
+          "100.64.0.0/10",
+          "fd7a:115c:a1e0::/48"
+        ],
+        "outbound": "Tailnet"
+      },
+      {
+        "clash_mode": "direct",
+        "outbound": "Direct"
+      },
+      {
+        "clash_mode": "global",
+        "outbound": "Proxy"
+      },
+      {
+        "source_ip_cidr": "10.10.10.17/32",
+        "outbound": "Direct"
+      },
+      {
+        "domain": "dns.alidns.com",
+        "outbound": "Direct"
+      },
+      {
+        "domain": "cloudflare-dns.com",
+        "outbound": "Proxy"
+      },
+      {
+        "domain_suffix": "er-meng.com",
+        "outbound": "Direct"
+      },
+      {
+        "rule_set": "advertising",
+        "action": "reject"
+      },
+      {
+        "rule_set": "ai_chao",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "claude",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "copilot",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "gemini",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "openai",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "direct_chao",
+        "action": "resolve",
+        "server": "doh-aliyun"
+      },
+      {
+        "rule_set": "direct_chao",
+        "outbound": "Direct"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "rule_set": "download"
+          },
+          {
+            "rule_set": "china_max_dns"
+          }
+        ],
+        "action": "resolve",
+        "server": "doh-aliyun"
+      },
+      {
+        "rule_set": "download",
+        "outbound": "Direct"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "rule_set": "lan"
+          },
+          {
+            "rule_set": "china_max_dns"
+          }
+        ],
+        "action": "resolve",
+        "server": "doh-aliyun"
+      },
+      {
+        "rule_set": "lan",
+        "outbound": "Direct"
+      },
+      {
+        "rule_set": "game_chao",
+        "outbound": "Game"
+      },
+      {
+        "rule_set": "game",
+        "outbound": "Game"
+      },
+      {
+        "rule_set": "disney",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "netflix",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "hbo_usa",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "spotify",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "tiktok",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "youtube",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "youtube_music",
+        "outbound": "Media"
+      },
+      {
+        "rule_set": "proxy_chao",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "amazon_cloud",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "apple_proxy",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "developer",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "github",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "google",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "icloud_private_relay",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "siri",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "reject_chao",
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "china_max_dns",
+          "direct_chao"
+        ],
+        "action": "resolve",
+        "server": "doh-aliyun"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "rule_set": [
+              "china_max_dns",
+              "direct_chao"
+            ],
+            "invert": true
+          }
+        ],
+        "action": "resolve",
+        "server": "doh-cloudflare"
+      },
+      {
+        "rule_set": "apple",
+        "outbound": "Direct"
+      },
+      {
+        "rule_set": "china_max",
+        "outbound": "Direct"
+      },
+      {
+        "rule_set": "global",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geoip-cn",
+        "outbound": "Direct"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "advertising",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Advertising/Advertising.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "ai_chao",
+        "url": "https://raw.githubusercontent.com/ermengchao/proxy_rule_script/main/rule/Sing%20Box/AI/AI.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "claude",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Claude/Claude.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "copilot",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Copilot/Copilot.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "gemini",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Gemini/Gemini.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "openai",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/OpenAI/OpenAI.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "direct_chao",
+        "url": "https://raw.githubusercontent.com/ermengchao/proxy_rule_script/main/rule/Sing%20Box/Direct/Direct.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "download",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Download/Download.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "lan",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Lan/Lan.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "game_chao",
+        "url": "https://raw.githubusercontent.com/ermengchao/proxy_rule_script/main/rule/Sing%20Box/Game/Game.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "game",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Game/Game.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "disney",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Disney/Disney.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "netflix",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Netflix/Netflix.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "hbo_usa",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/HBOUSA/HBOUSA.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "spotify",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Spotify/Spotify.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "tiktok",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/TikTok/TikTok.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "youtube",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/YouTube/YouTube.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "youtube_music",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/YouTubeMusic/YouTubeMusic.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "proxy_chao",
+        "url": "https://raw.githubusercontent.com/ermengchao/proxy_rule_script/main/rule/Sing%20Box/Proxy/Proxy.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "amazon_cloud",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/AmazonCloud/AmazonCloud.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "apple_proxy",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/AppleProxy/AppleProxy.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "developer",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Developer/Developer.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "github",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/GitHub/GitHub.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "google",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Google/Google.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "icloud_private_relay",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/iCloudPrivateRelay/iCloudPrivateRelay.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "siri",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Siri/Siri.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "reject_chao",
+        "url": "https://raw.githubusercontent.com/ermengchao/proxy_rule_script/main/rule/Sing%20Box/Reject/Reject.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "apple",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Apple/Apple.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "china_max",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/ChinaMax/ChinaMax.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "global",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/Global/Global.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-cn",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "update_interval": "24h0m0s"
+      },
+      {
+        "type": "remote",
+        "tag": "china_max_dns",
+        "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/ChinaMaxNoIP/ChinaMaxNoIP.srs",
+        "update_interval": "24h0m0s"
+      }
+    ],
+    "final": "Final",
+    "auto_detect_interface": true,
+    "default_domain_resolver": "doh-cloudflare",
+    "default_http_client": "ruleset-via-proxy"
+  }
+}

@@ -2,6 +2,49 @@
   "route": {
     "rules": [
       {
+        "ip_cidr": [
+          "10.10.10.65/32"
+        ],
+        "action": "reject",
+        "method": "drop"
+      },
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "domain_regex": [
+          "^.+\\.proxy\\.er-meng\\.com$"
+        ],
+        "action": "route-options",
+        "override_address": "18.177.110.208"
+      },
+      {
+        "domain": "homeassistant.local",
+        "action": "route-options",
+        "override_address": "10.10.10.17"
+      },
+      {
+        "domain_suffix": "taileee60e.ts.net",
+        "action": "route",
+        "outbound": "Tailnet"
+      },
+      {
+        "ip_cidr": [
+          "100.64.0.0/10",
+          "fd7a:115c:a1e0::/48"
+        ],
+        "action": "route",
+        "outbound": "Tailnet"
+      },
+      {
         "clash_mode": "direct",
         "outbound": "Direct"
       },

@@ -1,0 +1,24 @@
+{{- $tailnetInterface := "tailscale0" -}}
+{{- if eq .chezmoi.os "windows" -}}
+{{- $tailnetInterface = dig "singBox" "tailnetInterface" "Tailscale" . -}}
+{{- end -}}
+{
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "Tailnet",
+      "bind_interface": {{ $tailnetInterface | toJson }},
+      "domain_resolver": "dns-tailnet"
+    }
+  ],
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "dns-tailnet",
+        "server": "100.100.100.100",
+        "bind_interface": {{ $tailnetInterface | toJson }}
+      }
+    ]
+  }
+}
