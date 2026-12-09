@@ -17,6 +17,7 @@ if test -d "/Applications/Karabiner-EventViewer.app"; and test -d "/Applications
     sudo mv "/Applications/Karabiner-EventViewer.app" "/Applications/Karabiner-Elements.app/Contents/Applications"
 end
 
+# defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
 defaults write org.hammerspoon.Hammerspoon MJConfigFile "{{ env "XDG_CONFIG_HOME" }}/hammerspoon/init.lua"
 defaults write org.gpgtools.common UseKeychain -bool false
 {{ end -}}
