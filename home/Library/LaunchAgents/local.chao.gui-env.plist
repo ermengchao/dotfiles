@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.chao.gui-env</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-eu</string>
+        <string>-c</string>
+        <string><![CDATA[
+config_file="$HOME/.config/environment.d/gui.conf"
+
+assignments=$(LC_ALL=C /usr/bin/awk '
+    /^[[:space:]]*([#;]|$)/ { next }
+    {
+        separator = index($0, "=")
+        key = substr($0, 1, separator - 1)
+        value = substr($0, separator + 1)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", key)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
+
+        if (!separator || key !~ /^[A-Za-z_][A-Za-z0-9_]*$/) {
+            printf "%s:%d: invalid environment assignment\n", FILENAME, FNR > "/dev/stderr"
+            exit 1
+        }
+
+        printf "%s=%s\n", key, value
+    }
+' "$config_file")
+
+while IFS= read -r assignment; do
+    [ -n "$assignment" ] || continue
+    /bin/launchctl setenv "${assignment%%=*}" "${assignment#*=}"
+done <<EOF
+$assignments
+EOF
+]]></string>
+    </array>
+</dict>
+</plist>
