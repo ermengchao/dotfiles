@@ -1,1 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+XDG_RUNTIME_DIR = {{ output "/usr/bin/getconf" "DARWIN_USER_TEMP_DIR" | trim }}
+{{ end -}}
+
+XDG_CACHE_HOME = {{ env "XDG_CACHE_HOME" }}
+XDG_CONFIG_HOME = {{ env "XDG_CONFIG_HOME" }}
+XDG_DATA_HOME = {{ env "XDG_DATA_HOME" }}
+XDG_STATE_HOME = {{ env "XDG_STATE_HOME" }}
+
 CODEX_HOME = {{ env "XDG_CONFIG_HOME" }}/codex
