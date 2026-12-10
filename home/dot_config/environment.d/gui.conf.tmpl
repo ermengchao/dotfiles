@@ -1,5 +1,10 @@
 {{ if eq .chezmoi.os "darwin" -}}
 XDG_RUNTIME_DIR = {{ output "/usr/bin/getconf" "DARWIN_USER_TEMP_DIR" | trim }}
+
+PUPPETEER_EXECUTABLE_PATH = /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+SSH_AUTH_SOCK = {{ .chezmoi.homeDir }}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock
+{{ else -}}
+SSH_AUTH_SOCK = {{ .chezmoi.homeDir }}/.1password/agent.sock
 {{ end -}}
 
 XDG_CACHE_HOME = {{ env "XDG_CACHE_HOME" }}
