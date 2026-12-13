@@ -13,6 +13,7 @@ brews = [
   "aria2",
   "awscli",
   "bat",
+  "displayplacer",
   "bottom",
   "bun",
   "chezmoi",
