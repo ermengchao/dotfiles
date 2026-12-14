@@ -2,6 +2,7 @@
 XDG_RUNTIME_DIR = {{ output "/usr/bin/getconf" "DARWIN_USER_TEMP_DIR" | trim }}
 
 MTL_HUD_SCALE = 0.15
+MTL_HUD_OPACITY = 0.75
 PUPPETEER_EXECUTABLE_PATH = /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 SSH_AUTH_SOCK = {{ .chezmoi.homeDir }}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock
 {{ else -}}
