@@ -4,6 +4,10 @@ follow_source_links: true
 sources:
   skills: {{ env "XDG_CONFIG_HOME" }}/skillshare/skills
   agents: {{ env "XDG_CONFIG_HOME" }}/skillshare/agents
+  mcp: mcp.yaml
+
+mcp:
+  targets: [codex, pi]
 
 mode: merge
 

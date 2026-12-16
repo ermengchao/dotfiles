@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/runkids/skillshare/main/schemas/mcp.schema.json
+servers:
+{{ if eq .chezmoi.os "darwin" -}}
+  surge:
+    url: http://127.0.0.1:{{ .ports.clash_api }}/v1/mcp
+    headers:
+      X-Key: {{ onepasswordRead "op://Development/chao/password" | quote }}
+{{ end -}}
+  1password:
+    command: 1password-mcp

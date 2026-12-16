@@ -1407,9 +1407,10 @@
         "references/variation-engine.md": "sha256:f48d3e0cdf803ed9d931d4bfb278ccf842da29255333c1d0573e98e404d99735"
       }
     },
-    "gsap-core": {
+    "gsap/gsap-core": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-core",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.356173+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-core",
@@ -1420,9 +1421,10 @@
         "SKILL.md": "sha256:3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
       }
     },
-    "gsap-frameworks": {
+    "gsap/gsap-frameworks": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-frameworks",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.377607+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-frameworks",
@@ -1433,9 +1435,10 @@
         "SKILL.md": "sha256:842d9d3659ec3ddc8abbdc524708f8facf81f468ac25d0577f48c759c4fa31e6"
       }
     },
-    "gsap-performance": {
+    "gsap/gsap-performance": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-performance",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.392215+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-performance",
@@ -1446,9 +1449,10 @@
         "SKILL.md": "sha256:cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e"
       }
     },
-    "gsap-plugins": {
+    "gsap/gsap-plugins": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-plugins",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.417508+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-plugins",
@@ -1459,9 +1463,10 @@
         "SKILL.md": "sha256:5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4"
       }
     },
-    "gsap-react": {
+    "gsap/gsap-react": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-react",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.433451+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-react",
@@ -1472,9 +1477,10 @@
         "SKILL.md": "sha256:88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74"
       }
     },
-    "gsap-scrolltrigger": {
+    "gsap/gsap-scrolltrigger": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-scrolltrigger",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.456815+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-scrolltrigger",
@@ -1485,9 +1491,10 @@
         "SKILL.md": "sha256:9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
       }
     },
-    "gsap-timeline": {
+    "gsap/gsap-timeline": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-timeline",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.471237+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-timeline",
@@ -1498,9 +1505,10 @@
         "SKILL.md": "sha256:1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02"
       }
     },
-    "gsap-utils": {
+    "gsap/gsap-utils": {
       "source": "github.com/greensock/gsap-skills/skills/gsap-utils",
       "type": "github-subdir",
+      "group": "gsap",
       "installed_at": "2026-11-25T15:15:29.492312+08:00",
       "repo_url": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills/gsap-utils",
@@ -1511,9 +1519,10 @@
         "SKILL.md": "sha256:1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba"
       }
     },
-    "hig-components-content": {
+    "hig/hig-components-content": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-content",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.079059+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-content",
@@ -1532,9 +1541,10 @@
         "references/web-views.md": "sha256:ce458621b17b1bccb72b240b9491560273fa46924923fc21173f8e292ea20f9d"
       }
     },
-    "hig-components-controls": {
+    "hig/hig-components-controls": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-controls",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.111796+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-controls",
@@ -1559,9 +1569,10 @@
         "references/virtual-keyboards.md": "sha256:be04b43997173d3dc82918ce664620692cca686556d8a0b0180ec47699d48024"
       }
     },
-    "hig-components-dialogs": {
+    "hig/hig-components-dialogs": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-dialogs",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.133577+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-dialogs",
@@ -1577,9 +1588,10 @@
         "references/sheets.md": "sha256:d0c7a1cbe9f8d3e1a375db5aa78458540fd8f7430dd691fecfe47f4a98d08bcf"
       }
     },
-    "hig-components-layout": {
+    "hig/hig-components-layout": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-layout",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.166983+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-layout",
@@ -1602,9 +1614,10 @@
         "references/windows.md": "sha256:a2488c8473c746d9d36d4dc89fe8ef53971f7dd48b2721e11061b85128ec77cb"
       }
     },
-    "hig-components-menus": {
+    "hig/hig-components-menus": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-menus",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.202321+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-menus",
@@ -1626,9 +1639,10 @@
         "references/toolbars.md": "sha256:e112ff0f7a55f5585ecf9a6685cca3f43d1dc6c1b62179f7365ce84861bb8511"
       }
     },
-    "hig-components-search": {
+    "hig/hig-components-search": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-search",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.221865+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-search",
@@ -1642,9 +1656,10 @@
         "references/search-fields.md": "sha256:55d4ddd97f8b59ed6689f8bbb276c9fcc7f7e4501b8a21a2d9a0466c15514640"
       }
     },
-    "hig-components-status": {
+    "hig/hig-components-status": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-status",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.240234+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-status",
@@ -1658,9 +1673,10 @@
         "references/status-bars.md": "sha256:efa3611ae63e323628ed0dc7b35cee4550454392875665e17a8df96414364272"
       }
     },
-    "hig-components-system": {
+    "hig/hig-components-system": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-components-system",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.281433+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-components-system",
@@ -1680,9 +1696,10 @@
         "references/widgets.md": "sha256:8989be04c8d4be2741e9c5391e01cf65546fc01d3a5c6adb468ec3bdab3fb45b"
       }
     },
-    "hig-foundations": {
+    "hig/hig-foundations": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-foundations",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.336855+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-foundations",
@@ -1711,9 +1728,10 @@
         "references/writing.md": "sha256:59631d8d2e05ee91a4a980cf610723b2c15fefab21a9d5672970d61e921baf41"
       }
     },
-    "hig-inputs": {
+    "hig/hig-inputs": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-inputs",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.374385+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-inputs",
@@ -1737,9 +1755,10 @@
         "references/spatial-interactions.md": "sha256:d20d1cd52fb9b6a298beb5775b7cd1ac64a2998d42e0d31cbb3deffb6447ac0d"
       }
     },
-    "hig-patterns": {
+    "hig/hig-patterns": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-patterns",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.429536+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-patterns",
@@ -1775,9 +1794,10 @@
         "references/workouts.md": "sha256:95e2745c24418148c243f764b9986e1c34a1432891840b47fc5a9291bfe69a71"
       }
     },
-    "hig-platforms": {
+    "hig/hig-platforms": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-platforms",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.458397+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-platforms",
@@ -1795,9 +1815,10 @@
         "references/designing-for-watchos.md": "sha256:b769145d6966a65a10cb2c6a116bf4480760f4254768764ef31499900aa4fae8"
       }
     },
-    "hig-project-context": {
+    "hig/hig-project-context": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-project-context",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.475103+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-project-context",
@@ -1808,9 +1829,10 @@
         "SKILL.md": "sha256:d9dc586e53e6e6dc24bc328e96ecdc3f07b1dacf010a29807c6893c1ad91f816"
       }
     },
-    "hig-technologies": {
+    "hig/hig-technologies": {
       "source": "github.com/raintree-technology/hig-doctor/skills/hig-technologies",
       "type": "github-subdir",
+      "group": "hig",
       "installed_at": "2026-11-25T15:15:41.563363+08:00",
       "repo_url": "https://github.com/raintree-technology/hig-doctor.git",
       "subdir": "skills/hig-technologies",
@@ -1847,6 +1869,627 @@
         "references/tap-to-pay-on-iphone.md": "sha256:e9a0a4be53aeef9e6801fbdc134ff0ce9b3fa18fe1fb40b37102fcad04738e89",
         "references/voiceover.md": "sha256:54fa34da1b05eded813f7755c012413665529b96a0e2af00539657b90a350d10",
         "references/wallet.md": "sha256:28e94ae042e225a95d810032431b44de4388f0b08716674687884387760cad6c"
+      }
+    },
+    "mattpocock/ask-matt": {
+      "source": "github.com/mattpocock/skills/skills/engineering/ask-matt",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.563144+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/ask-matt",
+      "version": "4cf254e",
+      "tree_hash": "5335e4c6f4d929dbc85083247dab246859da1f8b",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "PHASE-BOUNDARIES.md": "sha256:a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed",
+        "SKILL.md": "sha256:e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe",
+        "agents/openai.yaml": "sha256:bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c"
+      }
+    },
+    "mattpocock/claude-handoff": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/claude-handoff",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.324957+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/claude-handoff",
+      "version": "4cf254e",
+      "tree_hash": "57d198aca08eddccb113632d52c6c13f1f3066ac",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026",
+        "agents/openai.yaml": "sha256:2308a672978864633286fb9f0792b08657e501426b3f7883fc418d5d2eac5eb0"
+      }
+    },
+    "mattpocock/code-review": {
+      "source": "github.com/mattpocock/skills/skills/engineering/code-review",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.60595+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/code-review",
+      "version": "4cf254e",
+      "tree_hash": "a9a6c457e738cf5761263878fb5a85c80b464b62",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "agents/openai.yaml": "sha256:8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+      }
+    },
+    "mattpocock/codebase-design": {
+      "source": "github.com/mattpocock/skills/skills/engineering/codebase-design",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.645125+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/codebase-design",
+      "version": "4cf254e",
+      "tree_hash": "4cbe1c131e1ea54109cb1e4e5f3c505810db6606",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "DEEPENING.md": "sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+        "DESIGN-IT-TWICE.md": "sha256:c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+        "SKILL.md": "sha256:2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+        "agents/openai.yaml": "sha256:edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+      }
+    },
+    "mattpocock/diagnosing-bugs": {
+      "source": "github.com/mattpocock/skills/skills/engineering/diagnosing-bugs",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.683431+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/diagnosing-bugs",
+      "version": "4cf254e",
+      "tree_hash": "5fdd6cc53385395441910b026c72d71768e993d4",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+        "agents/openai.yaml": "sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+        "scripts/hitl-loop.template.sh": "sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+      }
+    },
+    "mattpocock/domain-modeling": {
+      "source": "github.com/mattpocock/skills/skills/engineering/domain-modeling",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.723231+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/domain-modeling",
+      "version": "4cf254e",
+      "tree_hash": "6e2e1a485c9806f700102f7da1a5b0fa8a851dda",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "ADR-FORMAT.md": "sha256:76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+        "GLOSSARY-FORMAT.md": "sha256:479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+        "SKILL.md": "sha256:d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+        "agents/openai.yaml": "sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+      }
+    },
+    "mattpocock/ea": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/ea",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.36032+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/ea",
+      "version": "4cf254e",
+      "tree_hash": "6185e16a60cd53a02a95c4fc1e7b9347f812803d",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:ea85dd879e71c3f782b882d9819902e5c5480fa35c0b9dc36fe69953c6c6da33",
+        "agents/openai.yaml": "sha256:47f4cfe0a27c6f0429462e2062111e1fec95a220e658b1a559bec70afeaf1ad1"
+      }
+    },
+    "mattpocock/git-guardrails-claude-code": {
+      "source": "github.com/mattpocock/skills/skills/misc/git-guardrails-claude-code",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.695346+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/misc/git-guardrails-claude-code",
+      "version": "4cf254e",
+      "tree_hash": "ceed97af09633b300826d0ca0b1464c527ec9a35",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
+        "agents/openai.yaml": "sha256:d53cd783fc0ac208dec9a4c267989284384785aab6422dccdaed42f9e40243ec",
+        "scripts/block-dangerous-git.sh": "sha256:234922b83c0a1737ee7300806c21ac0f389b07aaeb65c2d71ccedafbc5e1ea4b"
+      }
+    },
+    "mattpocock/grill-me": {
+      "source": "github.com/mattpocock/skills/skills/productivity/grill-me",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.801277+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/grill-me",
+      "version": "4cf254e",
+      "tree_hash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+        "agents/openai.yaml": "sha256:c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+      }
+    },
+    "mattpocock/grill-with-docs": {
+      "source": "github.com/mattpocock/skills/skills/engineering/grill-with-docs",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.754566+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/grill-with-docs",
+      "version": "4cf254e",
+      "tree_hash": "eedaf2562c83155115e9c649fa3ecaac2e10e81d",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+        "agents/openai.yaml": "sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+      }
+    },
+    "mattpocock/grilling": {
+      "source": "github.com/mattpocock/skills/skills/productivity/grilling",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.838507+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/grilling",
+      "version": "4cf254e",
+      "tree_hash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+        "agents/openai.yaml": "sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      }
+    },
+    "mattpocock/handoff": {
+      "source": "github.com/mattpocock/skills/skills/productivity/handoff",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.872883+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/handoff",
+      "version": "4cf254e",
+      "tree_hash": "44fecd2acde867438e5373f50921487af6313a83",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+        "agents/openai.yaml": "sha256:5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28"
+      }
+    },
+    "mattpocock/implement": {
+      "source": "github.com/mattpocock/skills/skills/engineering/implement",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.785408+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/implement",
+      "version": "4cf254e",
+      "tree_hash": "13f634ff0bde6f39cc7dc02bd775e9b685b70178",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb",
+        "agents/openai.yaml": "sha256:8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+      }
+    },
+    "mattpocock/implement-spec": {
+      "source": "github.com/mattpocock/skills/skills/engineering/implement-spec",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.818192+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/implement-spec",
+      "version": "4cf254e",
+      "tree_hash": "6f66ee87766755135eb224aa763bfdd1ab8d6474",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
+        "agents/openai.yaml": "sha256:fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9"
+      }
+    },
+    "mattpocock/improve-codebase-architecture": {
+      "source": "github.com/mattpocock/skills/skills/engineering/improve-codebase-architecture",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.858665+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/improve-codebase-architecture",
+      "version": "4cf254e",
+      "tree_hash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "HTML-REPORT.md": "sha256:deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
+        "SKILL.md": "sha256:8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+        "agents/openai.yaml": "sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
+      }
+    },
+    "mattpocock/loop-me": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/loop-me",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.394666+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/loop-me",
+      "version": "4cf254e",
+      "tree_hash": "a0dfdc3562686d920900973b50289b36e2f7eafe",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+        "agents/openai.yaml": "sha256:b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3"
+      }
+    },
+    "mattpocock/migrate-to-shoehorn": {
+      "source": "github.com/mattpocock/skills/skills/misc/migrate-to-shoehorn",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.731084+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/misc/migrate-to-shoehorn",
+      "version": "4cf254e",
+      "tree_hash": "0aea91a3599a4bf7aeec17e3262d4cbcfcbeec23",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+        "agents/openai.yaml": "sha256:395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d"
+      }
+    },
+    "mattpocock/perfect-docs": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/perfect-docs",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.438124+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/perfect-docs",
+      "version": "4cf254e",
+      "tree_hash": "e2bd81a0373198077502fe587598dbf60f1f0f6b",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+        "agents/openai.yaml": "sha256:74ca8cbf9638d07d8b88be028fb5e9435695402f24f6322d58a6fb3e7cb46221",
+        "examples.md": "sha256:97da1794bd3fec31850570c818d5500849f2597ca2ca1aa61d811176b09d2e68",
+        "guides.md": "sha256:e54d633cd0ff3121b221390e6000cd77f1d80eb315756a9c090cb55189ccc58c",
+        "learn.md": "sha256:608a30158ee2fc69342f02939f277eec9cce53f6e4faf9e1dc72e06be76050c7",
+        "links.md": "sha256:8832881e1bb4819351c9da37ba530c68a9b9f83649b5982cc1ac664a0bd6ea5f",
+        "reference.md": "sha256:4b9521bc1ba3d82b004b6949eb1d95ce889c3044a50a8e8b74f93db2efae20ee",
+        "style.md": "sha256:097f7f6b31f9593465f97ee313f9e602846a2e76f35db790b981c4d117fae472"
+      }
+    },
+    "mattpocock/pr": {
+      "source": "github.com/mattpocock/skills/skills/engineering/pr",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.893059+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/pr",
+      "version": "4cf254e",
+      "tree_hash": "00b896d811adffad747c7ca30078d909d60c7f93",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "CREDITS.md": "sha256:a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+        "SKILL.md": "sha256:ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+        "agents/openai.yaml": "sha256:2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad"
+      }
+    },
+    "mattpocock/prototype": {
+      "source": "github.com/mattpocock/skills/skills/engineering/prototype",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.936419+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/prototype",
+      "version": "4cf254e",
+      "tree_hash": "8772a89f74943327faafd692747b6cd778af7cca",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "LOGIC.md": "sha256:f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+        "SKILL.md": "sha256:04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+        "UI.md": "sha256:723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+        "agents/openai.yaml": "sha256:5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+      }
+    },
+    "mattpocock/research": {
+      "source": "github.com/mattpocock/skills/skills/engineering/research",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:16.968212+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/research",
+      "version": "4cf254e",
+      "tree_hash": "2f8f36af48796faed5c687c75bb650071631a984",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+        "agents/openai.yaml": "sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+      }
+    },
+    "mattpocock/retro": {
+      "source": "github.com/mattpocock/skills/skills/engineering/retro",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.002005+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/retro",
+      "version": "4cf254e",
+      "tree_hash": "b7bdff12ff1cf78179978ea0d316cff643b0cbc7",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+        "agents/openai.yaml": "sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c"
+      }
+    },
+    "mattpocock/scaffold-exercises": {
+      "source": "github.com/mattpocock/skills/skills/misc/scaffold-exercises",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.767332+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/misc/scaffold-exercises",
+      "version": "4cf254e",
+      "tree_hash": "44a0ee332b9d67ebbd59389c7eb4e5aff1ce845c",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+        "agents/openai.yaml": "sha256:525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d"
+      }
+    },
+    "mattpocock/setup-matt-pocock-skills": {
+      "source": "github.com/mattpocock/skills/skills/engineering/setup-matt-pocock-skills",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.050835+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/setup-matt-pocock-skills",
+      "version": "4cf254e",
+      "tree_hash": "c85acd4903824897834415e21a54643ca9b9c4c9",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:bdfbc45bd2fc944ffd0ea11eec9d2fcbe95e0c5448b514a4720ccb357482f91f",
+        "agents/openai.yaml": "sha256:9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+        "domain.md": "sha256:593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+        "issue-tracker-github.md": "sha256:ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3",
+        "issue-tracker-gitlab.md": "sha256:d488d0f902b46549c6ac6818f065c6f4de910a80dfa77aaf8a87c5e3ab43cb29",
+        "issue-tracker-local.md": "sha256:53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d",
+        "triage-labels.md": "sha256:ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
+      }
+    },
+    "mattpocock/setup-ts-deep-modules": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/setup-ts-deep-modules",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.480635+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/setup-ts-deep-modules",
+      "version": "4cf254e",
+      "tree_hash": "cf5989f7012ee8a0157a46f11062c79bd5b83f65",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:c7356ee122a8a60d9f95d08d4a73b1156387699f91147a16e21c45e55af65a29",
+        "agents/openai.yaml": "sha256:159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa",
+        "dependency-cruiser.config.cjs": "sha256:25bed905b9261590226d572fd9630877f23c9a63d53be9c61ec74cf6103e9858"
+      }
+    },
+    "mattpocock/software-factory": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/software-factory",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.548767+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/software-factory",
+      "version": "4cf254e",
+      "tree_hash": "6562f61d6af157b109e7e1f61f670966d62218de",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "EXAMPLE-TASKS.md": "sha256:31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
+        "GIT-HOSTS.md": "sha256:f6b453cd0b1601c329dcfbffcb4added077683a4b777c819530ff0a940b1147f",
+        "OBSERVABILITY-PLATFORMS.md": "sha256:c3bd68e1bd105ccdda407a7aa909807131a20117bbf510d1ad0cfefffa25cb4c",
+        "RUNNERS.md": "sha256:85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff70e7",
+        "SKILL.md": "sha256:567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
+        "TICKET-TRACKERS.md": "sha256:4b68a198d6c1a6d47f9ad7eb1f02cc3e60778a2b1610f8b2ac23f72230d575b2"
+      }
+    },
+    "mattpocock/tdd": {
+      "source": "github.com/mattpocock/skills/skills/engineering/tdd",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.088834+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/tdd",
+      "version": "4cf254e",
+      "tree_hash": "c1721392e602fd19c205036c1e79a375ffca7690",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+        "agents/openai.yaml": "sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+        "mocking.md": "sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        "tests.md": "sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+      }
+    },
+    "mattpocock/teach": {
+      "source": "github.com/mattpocock/skills/skills/productivity/teach",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.920298+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/teach",
+      "version": "4cf254e",
+      "tree_hash": "7ae07617979cbb2ad1a90bc4668c2f4f60538e30",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "LEARNING-RECORD-FORMAT.md": "sha256:30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf",
+        "MISSION-FORMAT.md": "sha256:8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418",
+        "RESOURCES-FORMAT.md": "sha256:e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec",
+        "SKILL.md": "sha256:daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add",
+        "agents/openai.yaml": "sha256:5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f"
+      }
+    },
+    "mattpocock/to-questionnaire": {
+      "source": "github.com/mattpocock/skills/skills/productivity/to-questionnaire",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.955713+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/to-questionnaire",
+      "version": "4cf254e",
+      "tree_hash": "46dfbeeba12a9e52eef446676f42e7551023d9a9",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+        "agents/openai.yaml": "sha256:9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2"
+      }
+    },
+    "mattpocock/to-spec": {
+      "source": "github.com/mattpocock/skills/skills/engineering/to-spec",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.12333+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/to-spec",
+      "version": "4cf254e",
+      "tree_hash": "136b9651747cfccbfbb7c50a6b0dfb757e7547d2",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+        "agents/openai.yaml": "sha256:1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb"
+      }
+    },
+    "mattpocock/to-tickets": {
+      "source": "github.com/mattpocock/skills/skills/engineering/to-tickets",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.159382+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/to-tickets",
+      "version": "4cf254e",
+      "tree_hash": "bf9012dd0781987ec693a52e3820f0dffc954824",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+        "agents/openai.yaml": "sha256:21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+      }
+    },
+    "mattpocock/triage": {
+      "source": "github.com/mattpocock/skills/skills/engineering/triage",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.206974+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/triage",
+      "version": "4cf254e",
+      "tree_hash": "4cb951d62ecccaed601cdc5f9a1b7b3d8a799635",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "AGENT-BRIEF.md": "sha256:7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+        "OUT-OF-SCOPE.md": "sha256:1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+        "SKILL.md": "sha256:917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+        "agents/openai.yaml": "sha256:2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
+      }
+    },
+    "mattpocock/wait-what": {
+      "source": "github.com/mattpocock/skills/skills/productivity/wait-what",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.990152+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/wait-what",
+      "version": "4cf254e",
+      "tree_hash": "c8b050e6b8c711be1a9008ceacb2126914f0763e",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+        "agents/openai.yaml": "sha256:b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999"
+      }
+    },
+    "mattpocock/wayfinder": {
+      "source": "github.com/mattpocock/skills/skills/engineering/wayfinder",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.248373+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/wayfinder",
+      "version": "4cf254e",
+      "tree_hash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:ef9b0a18d1300f0b5ffbda6c70e6c040b222b5d59deefd433963d34d428cfa5a",
+        "agents/openai.yaml": "sha256:88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+      }
+    },
+    "mattpocock/wizard": {
+      "source": "github.com/mattpocock/skills/skills/engineering/wizard",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.291936+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/wizard",
+      "version": "4cf254e",
+      "tree_hash": "937925e7d23471881ab9cdd0c04cc61af9c36a4d",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+        "agents/openai.yaml": "sha256:98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
+        "template.sh": "sha256:d7f7010abe1d2b55b014025aab9fec00a02a09d305dfdd61adce89ceb174fea1"
+      }
+    },
+    "mattpocock/writing-beats": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/writing-beats",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.585519+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/writing-beats",
+      "version": "4cf254e",
+      "tree_hash": "3a28fb076fdaaec0927080718abb98fc0f340011",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+        "agents/openai.yaml": "sha256:ddaef01da61d8e3c5f482c4403033c20cf5823f08a1dbf1d4c871670831d01e2"
+      }
+    },
+    "mattpocock/writing-for-agents": {
+      "source": "github.com/mattpocock/skills/skills/productivity/writing-for-agents",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:18.035633+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/writing-for-agents",
+      "version": "4cf254e",
+      "tree_hash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL-MECHANICS.md": "sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+        "SKILL.md": "sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+        "agents/openai.yaml": "sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b"
+      }
+    },
+    "mattpocock/writing-fragments": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/writing-fragments",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.621374+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/writing-fragments",
+      "version": "4cf254e",
+      "tree_hash": "98e500e0097ec80f52f6a024c5a2ff6d15235bdb",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+        "agents/openai.yaml": "sha256:81167f25ee8ea1bb4b4958f12b6702ea972ad31b05e03ec91e39fa4bae0c2641"
+      }
+    },
+    "mattpocock/writing-shape": {
+      "source": "github.com/mattpocock/skills/skills/in-progress/writing-shape",
+      "type": "github-subdir",
+      "group": "mattpocock",
+      "installed_at": "2026-12-16T15:23:17.659706+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/writing-shape",
+      "version": "4cf254e",
+      "tree_hash": "ac92229646fccf7315ae139c37b479b3790617f2",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "file_hashes": {
+        "SKILL.md": "sha256:f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+        "agents/openai.yaml": "sha256:56de45430e23104ff178415f5ecf7821d51a9cfabd8814b1607ebf39da2ef5cd"
       }
     },
     "neon-postgres": {
@@ -2143,6 +2786,50 @@
         "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail",
         "skills/specialized-skills/web-and-mobile-development/troubleshooting-aws-device-farm-runs",
         "skills/specialized-skills/writing-agentcore-policy"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "skills": [
+        "skills/engineering/ask-matt",
+        "skills/engineering/code-review",
+        "skills/engineering/codebase-design",
+        "skills/engineering/diagnosing-bugs",
+        "skills/engineering/domain-modeling",
+        "skills/engineering/grill-with-docs",
+        "skills/engineering/implement",
+        "skills/engineering/implement-spec",
+        "skills/engineering/improve-codebase-architecture",
+        "skills/engineering/pr",
+        "skills/engineering/prototype",
+        "skills/engineering/research",
+        "skills/engineering/retro",
+        "skills/engineering/setup-matt-pocock-skills",
+        "skills/engineering/tdd",
+        "skills/engineering/to-spec",
+        "skills/engineering/to-tickets",
+        "skills/engineering/triage",
+        "skills/engineering/wayfinder",
+        "skills/engineering/wizard",
+        "skills/in-progress/claude-handoff",
+        "skills/in-progress/ea",
+        "skills/in-progress/loop-me",
+        "skills/in-progress/perfect-docs",
+        "skills/in-progress/setup-ts-deep-modules",
+        "skills/in-progress/software-factory",
+        "skills/in-progress/writing-beats",
+        "skills/in-progress/writing-fragments",
+        "skills/in-progress/writing-shape",
+        "skills/misc/git-guardrails-claude-code",
+        "skills/misc/migrate-to-shoehorn",
+        "skills/misc/scaffold-exercises",
+        "skills/productivity/grill-me",
+        "skills/productivity/grilling",
+        "skills/productivity/handoff",
+        "skills/productivity/teach",
+        "skills/productivity/to-questionnaire",
+        "skills/productivity/wait-what",
+        "skills/productivity/writing-for-agents"
       ]
     }
   ]
