@@ -1,0 +1,9 @@
+["aws.md"]
+type = "file"
+url = "https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/rules/aws-agent-rules.md"
+refreshPeriod = "168h"
+
+["graphify.md"]
+type = "file"
+url = "https://raw.githubusercontent.com/Graphify-Labs/graphify/v8/graphify/always_on/agents-md.md"
+refreshPeriod = "168h"

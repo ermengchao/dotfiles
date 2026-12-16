@@ -1,0 +1,6 @@
+{{- $dir := joinPath (env "XDG_CONFIG_HOME") "skillshare/extras/instructions/00-modules" -}}
+{{- $parts := list -}}
+{{- range glob (joinPath $dir "*.md") | sortAlpha -}}
+  {{- $parts = append $parts (include . | trim) -}}
+{{- end -}}
+{{ join "\n\n" (compact $parts) }}
