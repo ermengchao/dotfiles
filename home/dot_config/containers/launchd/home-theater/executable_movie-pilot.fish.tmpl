@@ -1,5 +1,6 @@
 #!/usr/bin/env fish
 
+# Start qbittorrent and qbittorrent-farming before movie_pilot.
 set -g container_name movie_pilot
 
 function create_container
@@ -11,8 +12,8 @@ function create_container
     command mkdir -p \
         "{{ env "XDG_CONFIG_HOME" }}/movie-pilot" \
         "{{ .paths.media }}" \
-        "{{ env "XDG_CONFIG_HOME" }}/qbittorrent/qBittorrent/BT_backup" \
-        "{{ env "XDG_CONFIG_HOME" }}/transmission/torrents"
+        "{{ .paths.media }}/.local/qbittorrent/BT_backup" \
+        "{{ .paths.media }}/.local/qbittorrent-farming/BT_backup"
     command container image pull ghcr.io/jxxghp/moviepilot:latest >/dev/null; or return 1
 
     # Apple container has no GroupAdd=keep-groups equivalent. Host bind-mount
@@ -28,8 +29,8 @@ function create_container
         --publish '[::]:{{ .ports.movie_pilot.port }}:{{ .ports.movie_pilot.port }}' \
         --volume '{{ env "XDG_CONFIG_HOME" }}/movie-pilot:/config' \
         --volume '{{ .paths.media }}:/media' \
-        --volume '{{ env "XDG_CONFIG_HOME" }}/qbittorrent/qBittorrent/BT_backup:/torrents/qbittorrent' \
-        --volume '{{ env "XDG_CONFIG_HOME" }}/transmission/torrents:/torrents/transmission' \
+        --volume '{{ .paths.media }}/.local/qbittorrent/BT_backup:/torrents/qbittorrent' \
+        --volume '{{ .paths.media }}/.local/qbittorrent-farming/BT_backup:/torrents/qbittorrent-farming' \
         ghcr.io/jxxghp/moviepilot:latest
 end
 

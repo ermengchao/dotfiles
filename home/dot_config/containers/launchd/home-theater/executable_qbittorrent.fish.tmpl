@@ -10,18 +10,20 @@ function create_container
 
     command mkdir -p \
         "{{ env "XDG_CONFIG_HOME" }}/qbittorrent" \
+        "{{ .paths.media }}/.local/qbittorrent/BT_backup" \
         "{{ .paths.media }}/downloads/qbittorrent"
     command container image pull lscr.io/linuxserver/qbittorrent:latest >/dev/null; or return 1
 
     command container create \
         --name $container_name \
         --env 'TZ={{ template "getSystemTimezone" . }}' \
-        --env WEBUI_PORT=3000 \
-        --env TORRENTING_PORT=3001 \
+        --env 'WEBUI_PORT={{ .ports.qbittorrent.webui }}' \
+        --env 'TORRENTING_PORT={{ .ports.qbittorrent.torrenting }}' \
         --publish '[::]:{{ .ports.qbittorrent.webui }}:{{ .ports.qbittorrent.webui }}' \
-        --publish '[::]:{{ .ports.qbittorrent.session }}:{{ .ports.qbittorrent.session }}' \
-        --publish '[::]:{{ .ports.qbittorrent.session }}:{{ .ports.qbittorrent.session }}/udp' \
+        --publish '[::]:{{ .ports.qbittorrent.torrenting }}:{{ .ports.qbittorrent.torrenting }}' \
+        --publish '[::]:{{ .ports.qbittorrent.torrenting }}:{{ .ports.qbittorrent.torrenting }}/udp' \
         --volume '{{ env "XDG_CONFIG_HOME" }}/qbittorrent:/config' \
+        --volume '{{ .paths.media }}/.local/qbittorrent/BT_backup:/config/qBittorrent/BT_backup' \
         --volume '{{ .paths.media }}/downloads/qbittorrent:/downloads' \
         lscr.io/linuxserver/qbittorrent:latest
 end

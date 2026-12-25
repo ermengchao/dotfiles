@@ -1,0 +1,31 @@
+#!/usr/bin/env fish
+
+set -g container_name qbittorrent-farming
+
+function create_container
+    if command container inspect $container_name >/dev/null 2>&1
+        echo "$container_name already exists"
+        return 0
+    end
+
+    command mkdir -p \
+        "{{ env "XDG_CONFIG_HOME" }}/qbittorrent-farming" \
+        "{{ .paths.media }}/.local/qbittorrent-farming/BT_backup" \
+        "{{ .paths.media }}/downloads/qbittorrent-farming"
+    command container image pull lscr.io/linuxserver/qbittorrent:latest >/dev/null; or return 1
+
+    command container create \
+        --name $container_name \
+        --env 'TZ={{ template "getSystemTimezone" . }}' \
+        --env 'WEBUI_PORT={{ .ports.qbittorrent_farming.webui }}' \
+        --env 'TORRENTING_PORT={{ .ports.qbittorrent_farming.torrenting }}' \
+        --publish '[::]:{{ .ports.qbittorrent_farming.webui }}:{{ .ports.qbittorrent_farming.webui }}' \
+        --publish '[::]:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}' \
+        --publish '[::]:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}/udp' \
+        --volume '{{ env "XDG_CONFIG_HOME" }}/qbittorrent-farming:/config' \
+        --volume '{{ .paths.media }}/.local/qbittorrent-farming/BT_backup:/config/qBittorrent/BT_backup' \
+        --volume '{{ .paths.media }}/downloads/qbittorrent-farming:/downloads' \
+        lscr.io/linuxserver/qbittorrent:latest
+end
+
+create_container
