@@ -25,7 +25,7 @@ PublishPort = [::]:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittor
 PublishPort = 0.0.0.0:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}/udp
 PublishPort = [::]:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}/udp
 
-Volume = {{ env "XDG_CONFIG_HOME" }}/qbittorrent:/config
+Volume = {{ env "XDG_CONFIG_HOME" }}/qbittorrent-farming:/config
 Volume = {{ .paths.media }}/.local/qbittorrent-farming/BT_backup:/config/qBittorrent/BT_backup
 Volume = {{ .paths.media }}/downloads/qbittorrent-farming:/downloads
 

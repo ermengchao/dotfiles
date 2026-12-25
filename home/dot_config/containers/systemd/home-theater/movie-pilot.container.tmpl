@@ -28,8 +28,8 @@ PublishPort = [::]:{{ .ports.movie_pilot.port }}:{{ .ports.movie_pilot.port }}
 
 Volume = {{ env "XDG_CONFIG_HOME" }}/movie-pilot:/config
 Volume = {{ .paths.media }}:/media
-Volume = {{ env "XDG_CONFIG_HOME" }}/qbittorrent/qBittorrent/BT_backup:/torrents/qbittorrent
-Volume = {{ env "XDG_CONFIG_HOME" }}/transmission/torrents:/torrents/transmission
+Volume = {{ .paths.media }}/.local/qbittorrent/BT_backup:/torrents/qbittorrent
+Volume = {{ .paths.media }}/.local/qbittorrent-farming/BT_backup:/torrents/qbittorrent-farming
 
 [Quadlet]
 DefaultDependencies = false

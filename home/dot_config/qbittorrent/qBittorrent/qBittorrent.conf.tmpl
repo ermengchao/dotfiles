@@ -12,14 +12,16 @@ enabled=false
 program=
 
 [BitTorrent]
+Session\AddExtensionToIncompleteFiles=true
 Session\AddTorrentStopped=false
 Session\DefaultSavePath=/downloads/
 Session\ExcludedFileNames=
-Session\Port={{ .ports.qbittorrent.session }}
+Session\Port={{ .ports.qbittorrent.torrenting }}
 Session\QueueingSystemEnabled=true
 Session\SSL\Port=47185
 Session\ShareLimitAction=Stop
 Session\Tags=MOVIEPILOT
+Session\TempPathEnabled=true
 Session\TempPath=/downloads/incomplete/
 Session\UseAlternativeGlobalSpeedLimit=false
 
@@ -30,39 +32,34 @@ AutoDeleteAddedTorrentFile=Never
 Accepted=true
 
 [Meta]
-MigrationVersion=8
+MigrationVersion=12
 
 [Network]
 Cookies=@Invalid()
 PortForwardingEnabled=false
 Proxy\HostnameLookupEnabled=false
-Proxy\Profiles\BitTorrent=true
-Proxy\Profiles\Misc=true
-Proxy\Profiles\RSS=true
+Proxy\Profiles\BitTorrent=false
+Proxy\Profiles\Misc=false
+Proxy\Profiles\RSS=false
 
 [Preferences]
-Advanced\IgnoreSSLErrors=true
-Connection\PortRangeMin=6881
-Connection\UPnP=false
-Downloads\SavePath=/downloads/
-Downloads\TempPath=/downloads/incomplete/
+Advanced\IgnoreSSLErrors=false
+Connection\ResolvePeerCountries=true
 General\Locale=zh_CN
 MailNotification\req_auth=true
-WebUI\Address=*
-WebUI\AlternativeUIEnabled=true
-WebUI\BanDuration=0
-WebUI\CSRFProtection=false
-WebUI\ClickjackingProtection=false
-WebUI\HostHeaderValidation=false
-WebUI\LocalHostAuth=false
-WebUI\Password_PBKDF2="@ByteArray(lcZXMklMYCmtAkXAPwU8hg==:3jjD3sGzT5VTj0vf3eTqQucP6wUcqw5Kfb85FIad90KaPICgSqfWbBrOZ9bQkDn4RWUSFvYMcad32tSiKoXPUg==)"
-WebUI\Port={{ .ports.qbittorrent.webui }}
-WebUI\RootFolder=/config/webUI/vuetorrent
-WebUI\SecureCookie=false
-WebUI\ServerDomains=*
-WebUI\SessionTimeout=0
-WebUI\Username=chao
 
-[RSS]
-AutoDownloader\DownloadRepacks=true
-AutoDownloader\SmartEpisodeFilter=s(\\d+)e(\\d+), (\\d+)x(\\d+), "(\\d{4}[.\\-]\\d{1,2}[.\\-]\\d{1,2})", "(\\d{1,2}[.\\-]\\d{1,2}[.\\-]\\d{4})"
+[WebUI]
+Address=*
+AlternativeUIEnabled=true
+BanDuration=3600
+CSRFProtection=true
+ClickjackingProtection=true
+HostHeaderValidation=true
+LocalHostAuth=false
+Password_PBKDF2="@ByteArray(lcZXMklMYCmtAkXAPwU8hg==:3jjD3sGzT5VTj0vf3eTqQucP6wUcqw5Kfb85FIad90KaPICgSqfWbBrOZ9bQkDn4RWUSFvYMcad32tSiKoXPUg==)"
+Port={{ .ports.qbittorrent.webui }}
+RootFolder=/config/webUI/vuetorrent
+SecureCookie=false
+ServerDomains=*
+SessionTimeout=3600
+Username=chao
