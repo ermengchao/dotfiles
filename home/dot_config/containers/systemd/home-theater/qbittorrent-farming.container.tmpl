@@ -1,0 +1,33 @@
+[Unit]
+Description = qBittorrent Container for Farming
+
+[Service]
+Restart = on-failure
+
+[Container]
+ContainerName = qbittorrent-farming
+Image = lscr.io/linuxserver/qbittorrent:latest
+AutoUpdate = registry
+
+UserNS = keep-id
+
+Environment = TZ={{ template "getSystemTimezone" . }}
+Environment = WEBUI_PORT={{ .ports.qbittorrent_farming.webui }}
+Environment = TORRENTING_PORT={{ .ports.qbittorrent_farming.torrenting }}
+
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.qbittorrent_farming.webui }}:{{ .ports.qbittorrent_farming.webui }}
+PublishPort = [::]:{{ .ports.qbittorrent_farming.webui }}:{{ .ports.qbittorrent_farming.webui }}
+
+PublishPort = 0.0.0.0:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}
+PublishPort = [::]:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}
+
+PublishPort = 0.0.0.0:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}/udp
+PublishPort = [::]:{{ .ports.qbittorrent_farming.torrenting }}:{{ .ports.qbittorrent_farming.torrenting }}/udp
+
+Volume = {{ env "XDG_CONFIG_HOME" }}/qbittorrent:/config
+Volume = {{ .paths.media }}/.local/qbittorrent-farming/BT_backup:/config/qBittorrent/BT_backup
+Volume = {{ .paths.media }}/downloads/qbittorrent-farming:/downloads
+
+[Quadlet]
+DefaultDependencies = false

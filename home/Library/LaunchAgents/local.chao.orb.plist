@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.chao.orb</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/timeout</string>
+        <string>30</string>
+        <string>/bin/zsh</string>
+        <string>-fc</string>
+        <string><![CDATA[
+set -o pipefail
+/usr/bin/pgrep -qx 'OrbStack Helper' || exit 0
+orb=/usr/local/bin/orbctl
+
+pending() {
+    "$orb" usb list -f json | /usr/bin/jq -r '
+        [.ports[]?.bus_id] as $busy
+        | .devices[]
+        | select(.category == "ethernet" and .vendor_id == 2965 and .product_id == 6032)
+        | select(.serial_number == "00C1344B" or .serial_number == "00EBD269")
+        | .bus_id as $id
+        | select(($id | test("^[0-9A-Fa-f]{8}$")) and ($busy | index($id) == null))
+        | .bus_id + ":" + .serial_number'
+}
+
+todo=$(pending) || exit 1
+[[ -n "$todo" ]] || exit 0
+running=$("$orb" list -f json | /usr/bin/jq -r 'any(.[]; .name == "arch" and .state == "running")') || exit 1
+[[ "$running" == true ]] || exit 0
+
+failed=0
+for device in ${(f)todo}; do
+    current=$(pending) || exit 1
+    matches=("${(@f)current}")
+    if (( ${matches[(Ie)$device]} )); then
+        "$orb" usb attach "${device%%:*}" -m arch || failed=1
+    fi
+done
+exit $failed
+]]></string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>5</integer>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>

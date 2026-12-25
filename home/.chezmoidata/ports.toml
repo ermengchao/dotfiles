@@ -24,9 +24,9 @@ proxy.vmess = 2017
 
 # Home Theater
 qbittorrent.webui = 3000
-qbittorrent.session = 3001
-transmission.rpc = 3002
-transmission.peer = 3003
+qbittorrent.torrenting = 3001
+qbittorrent_farming.webui = 3002
+qbittorrent_farming.torrenting = 3003
 rtp2httpd = 3004
 cookie_cloud = 3005
 auto_bangumi = 3008
