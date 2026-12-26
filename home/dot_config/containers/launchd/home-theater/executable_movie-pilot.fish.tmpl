@@ -27,6 +27,7 @@ function create_container
         --env START_NOGOSU=true \
         --publish '[::]:{{ .ports.movie_pilot.nginx_port }}:{{ .ports.movie_pilot.nginx_port }}' \
         --publish '[::]:{{ .ports.movie_pilot.port }}:{{ .ports.movie_pilot.port }}' \
+        --volume '/dev/null:/.dockerenv:ro' \
         --volume '{{ env "XDG_CONFIG_HOME" }}/movie-pilot:/config' \
         --volume '{{ .paths.media }}:/media' \
         --volume '{{ .paths.media }}/.local/qbittorrent/BT_backup:/torrents/qbittorrent' \

@@ -26,6 +26,7 @@ PublishPort = [::]:{{ .ports.movie_pilot.nginx_port }}:{{ .ports.movie_pilot.ngi
 PublishPort = 0.0.0.0:{{ .ports.movie_pilot.port }}:{{ .ports.movie_pilot.port }}
 PublishPort = [::]:{{ .ports.movie_pilot.port }}:{{ .ports.movie_pilot.port }}
 
+Volume = /dev/null:/.dockerenv:ro
 Volume = {{ env "XDG_CONFIG_HOME" }}/movie-pilot:/config
 Volume = {{ .paths.media }}:/media
 Volume = {{ .paths.media }}/.local/qbittorrent/BT_backup:/torrents/qbittorrent
