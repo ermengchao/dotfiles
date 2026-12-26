@@ -1,0 +1,42 @@
+[
+  {
+    "name": "qBittorrent",
+    "type": "qbittorrent",
+    "default": true,
+    "enabled": true,
+    "config": {
+      "incomplete_files_ext": true,
+      "host": "host.containers.internal:{{ .ports.qbittorrent.webui }}",
+      "apikey": "",
+      "category": true,
+      "username": {{ .username | toJson }},
+      "password": {{ onepasswordRead "op://Development/chao/password" | toJson }}
+    },
+    "path_mapping": [
+      [
+        "/media/downloads/qbittorrent",
+        "/downloads"
+      ]
+    ]
+  },
+  {
+    "name": "qBittorrent-Farming",
+    "type": "qbittorrent",
+    "default": false,
+    "enabled": true,
+    "config": {
+      "incomplete_files_ext": true,
+      "host": "host.containers.internal:{{ .ports.qbittorrent_farming.webui }}",
+      "apikey": "",
+      "category": true,
+      "username": {{ .username | toJson }},
+      "password": {{ onepasswordRead "op://Development/chao/password" | toJson }}
+    },
+    "path_mapping": [
+      [
+        "/media/downloads/qbittorrent-farming",
+        "/downloads"
+      ]
+    ]
+  }
+]

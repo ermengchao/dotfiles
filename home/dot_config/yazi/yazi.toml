@@ -36,4 +36,4 @@ run = 'piper --format=url -- tar tf "$1"'
 
 [[plugin.prepend_previewers]]
 mime = "application/sqlite3"
-run  = 'piper -- sqlite3 "$1" ".schema --indent"'
+run  = 'piper -- sqlite3 "file:$1?immutable=1" ".schema --indent"'
