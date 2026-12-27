@@ -13,7 +13,7 @@
         <string><![CDATA[
 set -o pipefail
 /usr/bin/pgrep -qx 'OrbStack Helper' || exit 0
-orb=/usr/local/bin/orbctl
+orb=/opt/homebrew/bin/orbctl
 
 pending() {
     "$orb" usb list -f json | /usr/bin/jq -r '
