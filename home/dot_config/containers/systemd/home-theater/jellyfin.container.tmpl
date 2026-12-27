@@ -30,6 +30,7 @@ PublishPort = [::]:{{ .ports.jellyfin_discovery }}:7359/udp
 
 Volume = {{ env "XDG_CONFIG_HOME" }}/jellyfin:/config
 Volume = {{ env "XDG_CACHE_HOME" }}/jellyfin:/cache
+Volume = {{ env "XDG_CONFIG_HOME" }}/jellyfin/themes:/jellyfin/jellyfin-web/custom-themes:ro
 Volume = {{ .paths.media }}/Movies:/media/Movies:ro
 Volume = {{ .paths.media }}/TV:/media/TV:ro
 Volume = {{ .paths.media }}/Music:/media/Music:ro
