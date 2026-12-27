@@ -1,4 +1,4 @@
-{{- $logo := "https://raw.githubusercontent.com/ermengchao/tvg-logo/logos" -}}
+{{- $logo := "https://raw.githubusercontent.com/ermengchao/tvg-logo/main/logos" -}}
 #EXTM3U x-tvg-url="https://epg.zsdc.eu.org/t.xml.gz" catchup="default" catchup-days="3"
 
 #EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" tvg-logo="{{ $logo }}/CCTV1.png" group-title="央视" catchup-source="http://gslb.itv.jsinfo.net:6060/00000002/01000000000009320253000002939369/index.m3u8?Playtype=1&Playseek={utc:YmdHMS}-{utcend:YmdHMS}",CCTV1
@@ -193,9 +193,9 @@ rtp://239.49.0.197:8000/?fcc=180.100.72.185:15970
 
 #EXTINF:-1 tvg-id="淮安综合" tvg-name="淮安综合" tvg-logo="{{ $logo }}/淮安综合.png" group-title="淮安",淮安综合
 rtp://239.49.0.204:8000/?fcc=180.100.72.185:15970
-#EXTINF:-1 tvg-id="淮安公共" tvg-name="淮安公共" group-title="淮安",淮安公共
+#EXTINF:-1 tvg-id="淮安公共" tvg-name="淮安公共" tvg-logo="{{ $logo }}/淮安公共.png" group-title="淮安",淮安公共
 rtp://239.49.0.181:8000/?fcc=180.100.72.185:15970
-#EXTINF:-1 tvg-id="淮安影视娱乐" tvg-name="淮安影视娱乐" group-title="淮安",淮安影视娱乐
+#EXTINF:-1 tvg-id="淮安影视娱乐" tvg-name="淮安影视娱乐" tvg-logo="{{ $logo }}/淮安影视娱乐.png" group-title="淮安",淮安影视娱乐
 rtp://239.49.0.192:8000/?fcc=180.100.72.185:15970
 
 #EXTINF:-1 tvg-id="泗洪综合" tvg-name="泗洪综合" group-title="宿迁",泗洪综合
