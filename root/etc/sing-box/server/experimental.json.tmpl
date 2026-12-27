@@ -6,7 +6,7 @@
     },
     "clash_api": {
       "external_controller": "0.0.0.0:{{ .ports.clash_api }}",
-      "secret": {{ onepasswordRead "op://Development/chao/password" | quote }},
+      "secret": {{ onepasswordRead .passwordRef | quote }},
       "default_mode": "rule",
       "access_control_allow_origin": [
         "*"

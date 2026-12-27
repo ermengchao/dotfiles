@@ -5,5 +5,5 @@
 	"SteamPassword": {{ onepasswordRead "op://Development/Steam/password" | quote }},
 	"Headless": false,
 	"IPC": true,
-	"IPCPassword": {{ onepasswordRead "op://Development/chao/password" | quote }}
+	"IPCPassword": {{ onepasswordRead .passwordRef | quote }}
 }

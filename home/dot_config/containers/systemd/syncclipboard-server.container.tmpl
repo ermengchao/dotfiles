@@ -9,8 +9,8 @@ ContainerName = syncclipboard-server
 Image = docker.io/jericx/syncclipboard-server:latest
 AutoUpdate = registry
 
-Environment = SYNCCLIPBOARD_USERNAME=chao
-Environment = SYNCCLIPBOARD_PASSWORD={{ onepasswordRead "op://Development/chao/password" }}
+Environment = SYNCCLIPBOARD_USERNAME={{ .username }}
+Environment = SYNCCLIPBOARD_PASSWORD={{ onepasswordRead .passwordRef }}
 
 Network = bridge
 PublishPort = 0.0.0.0:{{ .ports.syncclipboard_server }}:5033

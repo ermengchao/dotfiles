@@ -122,7 +122,7 @@ desc = "Go ~/.local"
 
 [[mgr.prepend_keymap]]
 on = ["g", "i"]
-run = "cd '/Users/chao/Library/Mobile Documents/com~apple~CloudDocs'"
+run = "cd '{{ .chezmoi.homeDir }}/Library/Mobile Documents/com~apple~CloudDocs'"
 desc = "Go iCloud's dictionary"
 
 [[mgr.prepend_keymap]]

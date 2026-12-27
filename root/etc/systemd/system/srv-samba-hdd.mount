@@ -1,0 +1,8 @@
+[Unit]
+Description=Mount HDD for Samba
+JobTimeoutSec=30s
+
+[Mount]
+What=LABEL=HDD
+Where=/srv/samba/hdd
+Options=nosuid,nodev

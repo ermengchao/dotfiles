@@ -6,9 +6,9 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 
-ExecStartPre=/home/chao/.local/bin/caplet unauth
+ExecStartPre={{ .chezmoi.homeDir }}/.local/bin/caplet unauth
 ExecStart=/usr/bin/sleep 2
-ExecStartPost=/home/chao/.local/bin/caplet auth
+ExecStartPost={{ .chezmoi.homeDir }}/.local/bin/caplet auth
 
 StandardOutput=journal
 StandardError=journal

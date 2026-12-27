@@ -46,7 +46,9 @@ apply = true
 configFileTemplateHasChanged = false
 
 [data]
-username = "chao"
+{{ $username := "chao" -}}
+username = "{{ $username }}"
+passwordRef = "op://Development/{{ $username }}/password"
 fullname = "ermengchao"
 email = "zhangchao050530@gmail.com"
 gitHostUrl = "https://github.com"

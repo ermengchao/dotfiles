@@ -2,6 +2,8 @@
 Description=Samba SMB Daemon
 Documentation=man:smbd(8) man:samba(7) man:smb.conf(5)
 Wants=network-online.target
+Wants=srv-samba-hdd.automount srv-samba-timemachine.automount
+After=srv-samba-hdd.automount srv-samba-timemachine.automount
 After=network.target network-online.target nmb.service winbind.service
 
 [Service]

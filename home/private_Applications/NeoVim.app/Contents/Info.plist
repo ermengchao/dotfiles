@@ -179,7 +179,7 @@
 	<key>CFBundleIconFile</key>
 	<string>Neovim.icns</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.chao.OpenInNeovim</string>
+	<string>local.OpenInNeovim</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

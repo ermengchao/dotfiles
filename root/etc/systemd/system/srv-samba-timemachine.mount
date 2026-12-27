@@ -1,0 +1,8 @@
+[Unit]
+Description=Mount Time Machine for Samba
+JobTimeoutSec=30s
+
+[Mount]
+What=LABEL=Time Machine
+Where=/srv/samba/timemachine
+Options=nosuid,nodev

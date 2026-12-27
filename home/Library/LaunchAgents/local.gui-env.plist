@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>local.chao.gui-env</string>
+    <string>local.gui-env</string>
     <key>RunAtLoad</key>
     <true/>
     <key>ProgramArguments</key>

@@ -10,7 +10,7 @@
       "apikey": "",
       "category": true,
       "username": {{ .username | toJson }},
-      "password": {{ onepasswordRead "op://Development/chao/password" | toJson }}
+      "password": {{ onepasswordRead .passwordRef | toJson }}
     },
     "path_mapping": [
       [
@@ -30,7 +30,7 @@
       "apikey": "",
       "category": true,
       "username": {{ .username | toJson }},
-      "password": {{ onepasswordRead "op://Development/chao/password" | toJson }}
+      "password": {{ onepasswordRead .passwordRef | toJson }}
     },
     "path_mapping": [
       [

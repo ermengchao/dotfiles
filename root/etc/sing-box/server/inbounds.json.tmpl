@@ -13,7 +13,7 @@
         }
       ],
       "handshake": {
-        "server": "{{ .meta.hostname }}.proxy.er-meng.com",
+        "server": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
         "server_port": 443
       },
       "strict_mode": true
@@ -31,7 +31,7 @@
       "padding_scheme": [],
       "tls": {
         "enabled": true,
-        "server_name": "{{ .meta.hostname }}.proxy.er-meng.com",
+        "server_name": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
         "ech": {
           "enabled": true,
           "key_path": "/var/lib/sing-box/ech/active.pem"
@@ -39,7 +39,7 @@
         "certificate_provider": {
           "type": "acme",
           "data_directory": "/var/lib/sing-box/acme",
-          "domain": "{{ .meta.hostname }}.proxy.er-meng.com",
+          "domain": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
           "email": {{ onepasswordRead "op://Development/Cloudflare/email" | quote }},
           "dns01_challenge": {
             "provider": "cloudflare",
@@ -57,13 +57,13 @@
       "down_mbps": 100,
       "users": [
         {
-          "name": "chao",
+          "name": "{{ .username }}",
           "password": {{ onepasswordRead "op://Development/Proxy/hysteria2/password" | quote }}
         }
       ],
       "tls": {
         "enabled": true,
-        "server_name": "{{ .meta.hostname }}.proxy.er-meng.com",
+        "server_name": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
         "ech": {
           "enabled": true,
           "key_path": "/var/lib/sing-box/ech/active.pem"
@@ -71,7 +71,7 @@
         "certificate_provider": {
           "type": "acme",
           "data_directory": "/var/lib/sing-box/acme",
-          "domain": "{{ .meta.hostname }}.proxy.er-meng.com",
+          "domain": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
           "email": {{ onepasswordRead "op://Development/Cloudflare/email" | quote }},
           "dns01_challenge": {
             "provider": "cloudflare",
@@ -87,13 +87,13 @@
       "listen_port": {{ .ports.proxy.naive }},
       "users": [
         {
-          "username": "chao",
+          "username": "{{ .username }}",
           "password": {{ onepasswordRead "op://Development/Proxy/naive/password" | quote }}
         }
       ],
       "tls": {
         "enabled": true,
-        "server_name": "{{ .meta.hostname }}.proxy.er-meng.com",
+        "server_name": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
         "ech": {
           "enabled": true,
           "key_path": "/var/lib/sing-box/ech/active.pem"
@@ -101,7 +101,7 @@
         "certificate_provider": {
           "type": "acme",
           "data_directory": "/var/lib/sing-box/acme",
-          "domain": "{{ .meta.hostname }}.proxy.er-meng.com",
+          "domain": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
           "email": {{ onepasswordRead "op://Development/Cloudflare/email" | quote }},
           "dns01_challenge": {
             "provider": "cloudflare",
@@ -137,13 +137,13 @@
       "listen_port": {{ .ports.proxy.trojan }},
       "users": [
         {
-          "name": "chao",
+          "name": "{{ .username }}",
           "password": {{ onepasswordRead "op://Development/Proxy/trojan/password" | quote }}
         }
       ],
       "tls": {
         "enabled": true,
-        "server_name": "{{ .meta.hostname }}.proxy.er-meng.com",
+        "server_name": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
         "ech": {
           "enabled": true,
           "key_path": "/var/lib/sing-box/ech/active.pem"
@@ -151,7 +151,7 @@
         "certificate_provider": {
           "type": "acme",
           "data_directory": "/var/lib/sing-box/acme",
-          "domain": "{{ .meta.hostname }}.proxy.er-meng.com",
+          "domain": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
           "email": {{ onepasswordRead "op://Development/Cloudflare/email" | quote }},
           "dns01_challenge": {
             "provider": "cloudflare",
@@ -181,7 +181,7 @@
         "alpn": [
           "h3"
         ],
-        "server_name": "{{ .meta.hostname }}.proxy.er-meng.com",
+        "server_name": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
         "ech": {
           "enabled": true,
           "key_path": "/var/lib/sing-box/ech/active.pem"
@@ -189,7 +189,7 @@
         "certificate_provider": {
           "type": "acme",
           "data_directory": "/var/lib/sing-box/acme",
-          "domain": "{{ .meta.hostname }}.proxy.er-meng.com",
+          "domain": "{{ .chezmoi.hostname }}.proxy.er-meng.com",
           "email": {{ onepasswordRead "op://Development/Cloudflare/email" | quote }},
           "dns01_challenge": {
             "provider": "cloudflare",

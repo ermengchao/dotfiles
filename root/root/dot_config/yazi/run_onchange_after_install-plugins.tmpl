@@ -1,0 +1,23 @@
+#!/usr/bin/env fish
+
+if type -q ya
+  set -l package_listing (ya pkg list 2> /dev/null)
+  or exit $status
+
+  set -l registered_packages (
+    string match --regex --groups-only -- '^\s+(\S+)' $package_listing
+  )
+
+  {{ range concat .yazi.plugins .yazi.flavors }}
+  if contains -- {{ . | quote }} $registered_packages
+    ya pkg upgrade {{ . | quote }} > /dev/null 2>&1
+    or exit $status
+  else
+    ya pkg add {{ . | quote }} > /dev/null 2>&1
+    or exit $status
+  end
+  {{ end }}
+else
+  chezmoi execute-template '{{ "{{ warnf \"Missing required dependency for Yazi packages: %s (skipping)\" \"ya\" }}" }}'
+end
+exit 0

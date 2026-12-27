@@ -13,8 +13,8 @@ function create_container
 
     command container create \
         --name $container_name \
-        --env SYNCCLIPBOARD_USERNAME=chao \
-        --env 'SYNCCLIPBOARD_PASSWORD={{ onepasswordRead "op://Development/chao/password" }}' \
+        --env SYNCCLIPBOARD_USERNAME={{ .username }} \
+        --env 'SYNCCLIPBOARD_PASSWORD={{ onepasswordRead .passwordRef }}' \
         --publish '[::]:{{ .ports.syncclipboard_server }}:5033' \
         --volume '{{ env "XDG_DATA_HOME" }}/syncclipboard-server:/app/data' \
         docker.io/jericx/syncclipboard-server:latest

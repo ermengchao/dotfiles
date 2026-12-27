@@ -2,7 +2,7 @@
 Host orb
   Hostname 127.0.0.1
   Port 32222
-  User chao
+  User {{ .username }}
   IdentityFile ~/.orbstack/ssh/id_ed25519
   UserKnownHostsFile ~/.orbstack/ssh/known_hosts
   ProxyCommand '/Applications/OrbStack.app/Contents/Frameworks/OrbStack Helper.app/Contents/MacOS/OrbStack Helper' ssh-proxy-fdpass 501
@@ -11,11 +11,11 @@ Host orb
 
 Host apne*-*
   Hostname %h.proxy.er-meng.com
-  User chao
+  User {{ .username }}
 
 Host * !*.*
   Hostname %h.{{ .tailnet }}
-  User chao
+  User {{ .username }}
 
 Host *
   IdentityAgent SSH_AUTH_SOCK

@@ -23,7 +23,7 @@ bind-address: "*"
 port: {{ .ports.proxy.http }}
 socks-port: {{ .ports.proxy.socks }}
 external-controller: 0.0.0.0:{{ .ports.clash_api }}
-secret: {{ onepasswordRead "op://Development/chao/password" | quote }}
+secret: {{ onepasswordRead .passwordRef | quote }}
 external-ui: ./ui
 external-ui-url: https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip
 external-controller-cors:
