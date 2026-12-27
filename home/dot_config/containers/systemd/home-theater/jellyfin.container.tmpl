@@ -5,6 +5,9 @@ Description = Jellyfin Container
 Restart = on-failure
 SuccessExitStatus=0 143
 
+ConfigurationDirectory = jellyfin
+CacheDirectory = jellyfin
+
 [Container]
 ContainerName = jellyfin
 Image = ghcr.io/jellyfin/jellyfin
