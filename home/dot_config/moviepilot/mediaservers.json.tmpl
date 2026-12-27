@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Jellyfin",
+    "type": "jellyfin",
+    "enabled": true,
+    "config": {
+      "host": "host.containers.internal:{{ .ports.jellyfin_http }}",
+      "apikey": {{ onepasswordRead "op://Development/Jellyfin/api key" | toJson }}
+    },
+    "sync_libraries": [
+      "all"
+    ]
+  }
+]
