@@ -1,0 +1,69 @@
+#!/usr/bin/bash
+# OrbStack lacks VA-API VideoProc. Preserve the Jellyfin FFmpeg binary and argv boundaries.
+real=/usr/lib/jellyfin-ffmpeg/ffmpeg
+a=("$@")
+pass() { exec "$real" "$@"; }
+idx=-1
+device=0
+hwenc=0
+for ((i=0;i<$#;i++)); do
+  case ${a[i]} in
+    -filter_complex*|-lavfi) pass "$@";;
+    -vf|-filter:v|-filter:v:0)
+      ((idx<0)) || pass "$@"
+      idx=$((i+1));;
+    -vaapi_device|-filter_hw_device) device=1;;
+    -init_hw_device) [[ ${a[i+1]} == vaapi* ]] && device=1;;
+    -c:v*|-codec:v*|-vcodec) [[ ${a[i+1]} == *_vaapi ]] && hwenc=1;;
+  esac
+done
+((idx>=0)) || pass "$@"
+graph=${a[idx]}
+[[ $graph == *scale_vaapi* || $graph == *deinterlace_vaapi* ]] || pass "$@"
+[[ $graph != *hwmap* && $graph != *tonemap* && $graph != *overlay* && $graph != *opencl* && $graph != *hwdownload* && $graph != *vulkan* ]] || pass "$@"
+# Tokenize only simple chains. Protect escaped commas in dimension expressions.
+[[ $graph != *"'"* && $graph != *';'* && $graph != *$'\x1f'* ]] || pass "$@"
+graph=${graph//\\,/$'\x1f'}
+IFS=, read -ra filters <<< "$graph"
+out=()
+pix=nv12
+for f in "${filters[@]}"; do
+  case $f in
+    hwupload|hwupload=*) ;;
+    deinterlace_vaapi|deinterlace_vaapi=*)
+      mode=send_frame
+      [[ $f == *rate=field* || $f == *rate=2* ]] && mode=send_field
+      out+=("yadif=mode=$mode");;
+    scale_vaapi=*)
+      IFS=: read -ra opts <<< "${f#*=}"
+      dims=()
+      for o in "${opts[@]}"; do
+        case $o in
+          format=nv12|format=p010|format=p010le) pix=${o#*=};;
+          extra_hw_frames=*|mode=*) ;;
+          w=*|h=*|force_original_aspect_ratio=*|force_divisible_by=*|reset_sar=*|out_range=*|out_color_matrix=*) dims+=("$o");;
+          *=*) pass "$@";;
+          *) dims+=("$o");;
+        esac
+      done
+      if ((${#dims[@]})); then
+        value=$(IFS=:; echo "${dims[*]}")
+        out+=("scale=$value")
+      fi;;
+    *_vaapi*) pass "$@";;
+    *) out+=("$f");;
+  esac
+done
+if ((hwenc)); then out+=("format=$pix" hwupload); else out+=("format=$pix"); fi
+value=$(IFS=,; echo "${out[*]}")
+a[idx]=${value//$'\x1f'/\\,}
+# Use software input frames for both 8- and 10-bit material, avoiding a fixed hwdownload format.
+args=()
+if ((hwenc && !device)); then args+=(-vaapi_device /dev/dri/renderD128); fi
+for ((i=0;i<$#;i++)); do
+  case ${a[i]} in
+    -hwaccel|-hwaccel_output_format|-hwaccel_device|-extra_hw_frames) ((i++));;
+    *) args+=("${a[i]}");;
+  esac
+done
+exec "$real" "${args[@]}"
