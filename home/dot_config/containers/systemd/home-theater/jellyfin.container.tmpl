@@ -35,9 +35,8 @@ Volume = {{ .paths.media }}/TV:/media/TV:ro
 Volume = {{ .paths.media }}/Music:/media/Music:ro
 
 # OrbStack VA-API Driver
-Environment = LIBVA_DRIVER_NAME=orbva
-Environment = LIBVA_DRIVERS_PATH=/opt/orbstack-guest/lib/dri
-Volume = /opt/orbstack-guest/lib/dri:/opt/orbstack-guest/lib/dri:ro
+Environment = LIBVA_DRIVER_NAME_JELLYFIN=orbva
+Volume = /opt/orbstack-guest/lib/dri/orbva_drv_video.so:/usr/lib/jellyfin-ffmpeg/lib/dri/orbva_drv_video.so:ro
 
 [Quadlet]
 DefaultDependencies = false
