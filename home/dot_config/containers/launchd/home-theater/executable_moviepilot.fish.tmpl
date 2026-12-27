@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 
-# Start qbittorrent and qbittorrent-farming before movie_pilot.
-set -g container_name movie_pilot
+# Start qbittorrent and qbittorrent-farming before moviepilot.
+set -g container_name moviepilot
 
 function create_container
     if command container inspect $container_name >/dev/null 2>&1
@@ -10,7 +10,7 @@ function create_container
     end
 
     command mkdir -p \
-        "{{ env "XDG_CONFIG_HOME" }}/movie-pilot" \
+        "{{ env "XDG_CONFIG_HOME" }}/moviepilot" \
         "{{ .paths.media }}" \
         "{{ .paths.media }}/.local/qbittorrent/BT_backup" \
         "{{ .paths.media }}/.local/qbittorrent-farming/BT_backup"
@@ -20,15 +20,15 @@ function create_container
     # permissions must allow the container process to access these paths.
     command container create \
         --name $container_name \
-        --env 'NGINX_PORT={{ .ports.movie_pilot.nginx_port }}' \
-        --env 'PORT={{ .ports.movie_pilot.port }}' \
+        --env 'NGINX_PORT={{ .ports.moviepilot.nginx_port }}' \
+        --env 'PORT={{ .ports.moviepilot.port }}' \
         --env 'TZ={{ template "getSystemTimezone" . }}' \
         --env UMASK=022 \
         --env START_NOGOSU=true \
-        --publish '[::]:{{ .ports.movie_pilot.nginx_port }}:{{ .ports.movie_pilot.nginx_port }}' \
-        --publish '[::]:{{ .ports.movie_pilot.port }}:{{ .ports.movie_pilot.port }}' \
+        --publish '[::]:{{ .ports.moviepilot.nginx_port }}:{{ .ports.moviepilot.nginx_port }}' \
+        --publish '[::]:{{ .ports.moviepilot.port }}:{{ .ports.moviepilot.port }}' \
         --volume '/dev/null:/.dockerenv:ro' \
-        --volume '{{ env "XDG_CONFIG_HOME" }}/movie-pilot:/config' \
+        --volume '{{ env "XDG_CONFIG_HOME" }}/moviepilot:/config' \
         --volume '{{ .paths.media }}:/media' \
         --volume '{{ .paths.media }}/.local/qbittorrent/BT_backup:/torrents/qbittorrent' \
         --volume '{{ .paths.media }}/.local/qbittorrent-farming/BT_backup:/torrents/qbittorrent-farming' \

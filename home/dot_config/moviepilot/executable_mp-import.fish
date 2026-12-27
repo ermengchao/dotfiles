@@ -1,12 +1,12 @@
 #!/usr/bin/env fish
 
-set -l port (chezmoi execute-template '{{ .ports.movie_pilot.port }}')
+set -l port (chezmoi execute-template '{{ .ports.moviepilot.port }}')
 set -lx MP_TOKEN (chezmoi execute-template '{{ onepasswordRead "op://Development/MoviePilot/api token" }}')
 
 set -l api_url "http://127.0.0.1:$port/api/v1/system/setting"
 
-set -l Downloaders '{{ includeTemplate "dot_config/movie-pilot/downloaders.json.tmpl" . }}'
-set -l Directories '{{ include "dot_config/movie-pilot/directories.json" }}'
+set -l Downloaders '{{ includeTemplate "dot_config/moviepilot/downloaders.json.tmpl" . }}'
+set -l Directories '{{ include "dot_config/moviepilot/directories.json" }}'
 
 for key in Downloaders Directories
     chezmoi execute-template "$$key" |

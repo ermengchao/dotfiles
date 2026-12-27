@@ -35,6 +35,7 @@ Volume = {{ .paths.media }}/TV:/media/TV:ro
 Volume = {{ .paths.media }}/Music:/media/Music:ro
 
 # OrbStack VA-API Driver
+SeccompProfile = {{ env "XDG_CONFIG_HOME" }}/containers/seccomp/jellyfin.json
 Environment = LIBVA_DRIVER_NAME_JELLYFIN=orbva
 Volume = /opt/orbstack-guest/lib/dri/orbva_drv_video.so:/usr/lib/jellyfin-ffmpeg/lib/dri/orbva_drv_video.so:ro
 
