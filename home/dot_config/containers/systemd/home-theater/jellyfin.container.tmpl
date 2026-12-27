@@ -1,0 +1,40 @@
+[Unit]
+Description = Jellyfin Container
+
+[Service]
+Restart = on-failure
+SuccessExitStatus=0 143
+
+[Container]
+ContainerName = jellyfin
+Image = ghcr.io/jellyfin/jellyfin
+AutoUpdate = registry
+
+UserNS = keep-id
+GroupAdd = keep-groups
+
+AddDevice=/dev/dri/:/dev/dri/
+
+Environment = TZ={{ template "getSystemTimezone" . }}
+Environment = JELLYFIN_PublishedServerUrl=http://mac-mini.{{ .tailnet }}:{{ .ports.jellyfin_http }}
+
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.jellyfin_http }}:8096/tcp
+PublishPort = [::]:{{ .ports.jellyfin_http }}:8096/tcp
+
+PublishPort = 0.0.0.0:{{ .ports.jellyfin_discovery }}:7359/udp
+PublishPort = [::]:{{ .ports.jellyfin_discovery }}:7359/udp
+
+Volume = {{ env "XDG_CONFIG_HOME" }}/jellyfin:/config
+Volume = {{ env "XDG_CACHE_HOME" }}/jellyfin:/cache
+Volume = {{ .paths.media }}/Movies:/media/Movies:ro
+Volume = {{ .paths.media }}/TV:/media/TV:ro
+Volume = {{ .paths.media }}/Music:/media/Music:ro
+
+# OrbStack VA-API Driver
+Environment = LIBVA_DRIVER_NAME=orbva
+Environment = LIBVA_DRIVERS_PATH=/opt/orbstack-guest/lib/dri
+Volume = /opt/orbstack-guest/lib/dri:/opt/orbstack-guest/lib/dri:ro
+
+[Quadlet]
+DefaultDependencies = false

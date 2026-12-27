@@ -23,15 +23,15 @@ proxy.vless = 2016
 proxy.vmess = 2017
 
 # Home Theater
-qbittorrent.webui = 3000
-qbittorrent.torrenting = 3001
-qbittorrent_farming.webui = 3002
-qbittorrent_farming.torrenting = 3003
+movie_pilot.nginx_port = 3000
+movie_pilot.port = 3001
 rtp2httpd = 3004
-cookie_cloud = 3005
-auto_bangumi = 3008
-movie_pilot.nginx_port = 3009
-movie_pilot.port = 3010
+jellyfin_http = 3008
+jellyfin_discovery = 3009
+qbittorrent.webui = 3016
+qbittorrent.torrenting = 3017
+qbittorrent_farming.webui = 3018
+qbittorrent_farming.torrenting = 3019
 
 # AI
 open_webui = 4000
