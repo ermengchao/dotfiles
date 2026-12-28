@@ -8,19 +8,21 @@ proxy.socks = 1080
 # Proxy
 yacd = 2000
 clash_api = 2001
-subscription = 2002
 
+sub_store.backend_api = 2004
+subscription = 2005
+
+proxy.anytls = 2016
+proxy.hysteria2 = 2017
+proxy.naive = 2018
+proxy.shadowsocks = 2019
+proxy.snell = 2020
+proxy.trojan = 2021
+proxy.trusttunnel = 2022
+proxy.tuic = 2023
+proxy.vless = 2024
+proxy.vmess = 2025
 proxy.shadowtls = 2443
-proxy.anytls = 2008
-proxy.hysteria2 = 2009
-proxy.naive = 2010
-proxy.shadowsocks = 2011
-proxy.snell = 2012
-proxy.trojan = 2013
-proxy.trusttunnel = 2014
-proxy.tuic = 2015
-proxy.vless = 2016
-proxy.vmess = 2017
 
 # Home Theater
 moviepilot.nginx_port = 3000
