@@ -20,4 +20,4 @@ Network = bridge
 PublishPort = 0.0.0.0:{{ .ports.sub_store.backend_api }}:{{ .ports.sub_store.backend_api }}
 PublishPort = [::]:{{ .ports.sub_store.backend_api }}:{{ .ports.sub_store.backend_api }}
 
-Volume={{ env "XDG_DATA_HOME" }}/sub-store:/opt/app/data
+Volume = {{ env "XDG_STATE_HOME" }}/sub-store:/opt/app/data
