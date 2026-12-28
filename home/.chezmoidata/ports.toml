@@ -9,7 +9,7 @@ proxy.socks = 1080
 yacd = 2000
 clash_api = 2001
 
-sub_store.backend_api = 2004
+sub_store = 2004
 subscription = 2005
 
 proxy.anytls = 2016
