@@ -1,0 +1,19 @@
+{{- /* Defer the inner template until chezmoi supplies the existing file on stdin. */ -}}
+{{- `chezmoi:modify-template
+{{- $xml := .chezmoi.stdin | trimPrefix "\uFEFF" | default "<Config>\n</Config>\n" -}}
+{{- if regexMatch "(?s)<!--[^>]*<WhisparrMetadata|<!\\[CDATA\\[" $xml -}}
+  {{- fail "Cannot safely edit Whisparr metadata inside comments or CDATA" -}}
+{{- end -}}
+{{- $xml = regexReplaceAll "<Config[[:space:]]*/>" $xml "<Config>\n</Config>" -}}
+{{- if not (regexMatch "(?s)^[[:space:]]*(<\\?xml[^>]*>[[:space:]]*)?<Config([[:space:]][^>]*)?>.*</Config>[[:space:]]*$" $xml) -}}
+  {{- fail "Unexpected Whisparr config.xml; refusing to overwrite it" -}}
+{{- end -}}
+{{- $url := printf "http://host.containers.internal:%v/v4/{route}" .ports.amane_bridge -}}
+{{- $node := printf "<WhisparrMetadata>%s</WhisparrMetadata>" $url -}}
+{{- $pattern := "<WhisparrMetadata[[:space:]]*(?:/>|>[^<]*</WhisparrMetadata>)" -}}
+{{- if eq (len (regexFindAll $pattern $xml -1)) 1 -}}
+  {{- regexReplaceAll $pattern $xml $node -}}
+{{- else -}}
+  {{- $xml = regexReplaceAll $pattern $xml "" -}}
+  {{- regexReplaceAll "[[:space:]]*</Config>" $xml (printf "\n  %s\n</Config>" $node) -}}
+{{- end -}}` -}}

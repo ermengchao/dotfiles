@@ -20,13 +20,13 @@ function create_container
     # permissions must allow the container process to access these paths.
     command container create \
         --name $container_name \
-        --env 'NGINX_PORT={{ .ports.moviepilot.nginx_port }}' \
-        --env 'PORT={{ .ports.moviepilot.port }}' \
+        --env 'NGINX_PORT={{ .ports.moviepilot_nginx }}' \
+        --env 'PORT={{ .ports.moviepilot }}' \
         --env 'TZ={{ template "getSystemTimezone" . }}' \
         --env UMASK=022 \
         --env START_NOGOSU=true \
-        --publish '[::]:{{ .ports.moviepilot.nginx_port }}:{{ .ports.moviepilot.nginx_port }}' \
-        --publish '[::]:{{ .ports.moviepilot.port }}:{{ .ports.moviepilot.port }}' \
+        --publish '[::]:{{ .ports.moviepilot_nginx }}:{{ .ports.moviepilot_nginx }}' \
+        --publish '[::]:{{ .ports.moviepilot }}:{{ .ports.moviepilot }}' \
         --volume '/dev/null:/.dockerenv:ro' \
         --volume '{{ env "XDG_CONFIG_HOME" }}/moviepilot:/config' \
         --volume '{{ .paths.media }}:/media' \

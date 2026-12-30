@@ -1,0 +1,46 @@
+[Unit]
+Description = Amane Bridge Container
+Wants = amane.service
+After = amane.service
+
+[Service]
+Restart = on-failure
+RestartSec = 10s
+
+StateDirectory = amane-bridge
+
+[Container]
+ContainerName = amane-bridge
+Image = ghcr.io/ermengchao/amane-bridge:latest
+AutoUpdate = registry
+
+UserNS = keep-id
+RunInit = true
+PodmanArgs = --http-proxy=false
+
+Environment = TZ={{ template "getSystemTimezone" . }}
+Environment = AMANE_URL=http://host.containers.internal:{{ .ports.amane }}
+Environment = AMANE_TOKEN={{ onepasswordRead "op://Development/Amane/token" }}
+Environment = ON_DEMAND_SCRAPE=true
+Environment = AUTO_DISCOVER=true
+Environment = WHISPARR_API_KEY={{ onepasswordRead "op://Development/Whisparr/api key" }}
+Environment = WHISPARR_URL=http://host.containers.internal:{{ .ports.whisparr }}
+Environment = WHISPARR_ROOT_FOLDER=/media/adult
+Environment = WHISPARR_QUALITY_PROFILE_ID=1
+Environment = SEARCH_ON_ADD=false
+
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.amane_bridge }}:8080/tcp
+PublishPort = [::]:{{ .ports.amane_bridge }}:8080/tcp
+
+Volume = %S/amane-bridge:/data
+
+HealthCmd = bun -e "fetch('http://127.0.0.1:8080/v4/scene/search').then(r => process.exit(r.ok ? 0 : 1))"
+HealthInterval = 30s
+HealthTimeout = 5s
+HealthRetries = 3
+HealthStartPeriod = 10s
+Notify = healthy
+
+[Quadlet]
+DefaultDependencies = false

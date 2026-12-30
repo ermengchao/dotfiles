@@ -1,0 +1,33 @@
+[Unit]
+Description = Prowlarr Container
+
+[Service]
+Restart = on-failure
+RestartSec = 10s
+
+ConfigurationDirectory = prowlarr
+
+[Container]
+ContainerName = prowlarr
+Image = ghcr.io/hotio/prowlarr:release
+AutoUpdate = registry
+
+# Hotio starts s6 as container root, then drops to the mapped host user.
+UserNS = keep-id
+User = 0:0
+GroupAdd = keep-groups
+
+Environment = TZ={{ template "getSystemTimezone" . }}
+Environment = PUID={{ .chezmoi.uid }}
+Environment = PGID={{ .chezmoi.gid }}
+Environment = PROWLARR__SERVER__PORT={{ .ports.prowlarr }}
+Environment = PROWLARR__AUTH__APIKEY={{ onepasswordRead "op://Development/Prowlarr/api key" }}
+
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.prowlarr }}:{{ .ports.prowlarr }}/tcp
+PublishPort = [::]:{{ .ports.prowlarr }}:{{ .ports.prowlarr }}/tcp
+
+Volume = {{ env "XDG_CONFIG_HOME" }}/prowlarr:/config
+
+[Quadlet]
+DefaultDependencies = false

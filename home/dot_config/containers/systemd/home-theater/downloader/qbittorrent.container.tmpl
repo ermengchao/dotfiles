@@ -3,6 +3,9 @@ Description = qBittorrent Container
 
 [Service]
 Restart = on-failure
+RestartSec = 10s
+
+ConfigurationDirectory = qbittorrent
 
 [Container]
 ContainerName = qbittorrent

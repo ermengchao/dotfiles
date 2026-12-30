@@ -25,15 +25,31 @@ proxy.vmess = 2025
 proxy.shadowtls = 2443
 
 # Home Theater
-moviepilot.nginx_port = 3000
-moviepilot.port = 3001
-rtp2httpd = 3004
-jellyfin_http = 3008
-jellyfin_discovery = 3009
-qbittorrent.webui = 3016
-qbittorrent.torrenting = 3017
-qbittorrent_farming.webui = 3018
-qbittorrent_farming.torrenting = 3019
+jellyfin_http = 3000
+jellyfin_discovery = 3001
+
+moviepilot_nginx = 3008
+moviepilot = 3009
+amane = 3010
+amane_bridge = 3011
+
+rtp2httpd = 3016
+
+seerr = 3032
+radarr = 3033
+sonarr = 3034
+lidarr = 3035
+whisparr = 3036
+kapowarr = 3038
+prowlarr = 3040
+bazarr = 3041
+cleanuparr = 3042
+profilarr = 3043
+
+qbittorrent.webui = 3064
+qbittorrent.torrenting = 3065
+qbittorrent_farming.webui = 3066
+qbittorrent_farming.torrenting = 3067
 
 # AI
 open_webui = 4000

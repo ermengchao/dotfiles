@@ -3,6 +3,7 @@ Description = Jellyfin Container
 
 [Service]
 Restart = on-failure
+RestartSec = 10s
 SuccessExitStatus=0 143
 
 ConfigurationDirectory = jellyfin

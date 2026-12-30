@@ -1,0 +1,41 @@
+[Unit]
+Description = Amane Container
+
+[Service]
+Restart = on-failure
+RestartSec = 10s
+
+ConfigurationDirectory = amane
+
+[Container]
+ContainerName = amane
+Image = ghcr.io/sqzw-x/amane:latest
+AutoUpdate = registry
+
+UserNS = keep-id
+GroupAdd = keep-groups
+
+Environment = TZ={{ template "getSystemTimezone" . }}
+Environment = AMANE_HOST=0.0.0.0
+Environment = AMANE_PORT={{ .ports.amane }}
+Environment = AMANE_DATA_DIR=/data
+Environment = AMANE_SAFE_DIRS=/media
+Environment = AMANE_SUPERVISED=1
+Environment = AMANE_TOKEN={{ onepasswordRead "op://Development/Amane/token" }}
+Environment = AMANE_IMAGE_TOKEN={{ onepasswordRead "op://Development/Amane/image token" }}
+
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.amane }}:{{ .ports.amane }}/tcp
+PublishPort = [::]:{{ .ports.amane }}:{{ .ports.amane }}/tcp
+
+Volume = {{ env "XDG_CONFIG_HOME" }}/amane:/data
+Volume = {{ .paths.media }}/adult:/media
+
+HealthCmd = python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:{{ .ports.amane }}/api/health')"
+HealthInterval = 30s
+HealthTimeout = 5s
+HealthRetries = 3
+HealthStartPeriod = 10s
+
+[Quadlet]
+DefaultDependencies = false

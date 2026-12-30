@@ -1,0 +1,37 @@
+[Unit]
+Description = Whisparr Container
+Wants = amane-bridge.service
+After = qbittorrent.service amane-bridge.service
+
+[Service]
+Restart = on-failure
+RestartSec = 10s
+
+ConfigurationDirectory = whisparr
+
+[Container]
+ContainerName = whisparr
+Image = ghcr.io/hotio/whisparr:v3
+AutoUpdate = registry
+
+# Hotio starts s6 as container root, then drops to the mapped host user.
+UserNS = keep-id
+User = 0:0
+GroupAdd = keep-groups
+
+Environment = TZ={{ template "getSystemTimezone" . }}
+Environment = PUID={{ .chezmoi.uid }}
+Environment = PGID={{ .chezmoi.gid }}
+Environment = UMASK=022
+Environment = WHISPARR__AUTH__APIKEY={{ onepasswordRead "op://Development/Whisparr/api key" }}
+
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.whisparr }}:6969/tcp
+PublishPort = [::]:{{ .ports.whisparr }}:6969/tcp
+
+Volume = {{ env "XDG_CONFIG_HOME" }}/whisparr:/config
+# Map qBittorrent's /downloads/ to /media/downloads/qbittorrent/ in Whisparr.
+Volume = {{ .paths.media }}:/media
+
+[Quadlet]
+DefaultDependencies = false

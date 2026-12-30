@@ -4,6 +4,7 @@ After = network.target
 
 [Service]
 Restart = on-failure
+RestartSec = 10s
 
 [Container]
 ContainerName = yacd

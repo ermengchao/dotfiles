@@ -3,6 +3,9 @@ Description = qBittorrent Container for Farming
 
 [Service]
 Restart = on-failure
+RestartSec = 10s
+
+ConfigurationDirectory = qbittorrent-farming
 
 [Container]
 ContainerName = qbittorrent-farming

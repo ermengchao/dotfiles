@@ -3,6 +3,9 @@ Description = Cross-platform cipboard syncing, history management tool
 
 [Service]
 Restart = on-failure
+RestartSec = 10s
+
+StateDirectory = syncclipboard-server
 
 [Container]
 ContainerName = syncclipboard-server
@@ -16,4 +19,4 @@ Network = bridge
 PublishPort = 0.0.0.0:{{ .ports.syncclipboard_server }}:5033
 PublishPort = [::]:{{ .ports.syncclipboard_server }}:5033
 
-Volume = {{ env "XDG_DATA_HOME" }}/syncclipboard-server:/app/data
+Volume = {{ env "XDG_STATE_HOME" }}/syncclipboard-server:/app/data

@@ -3,6 +3,9 @@ Description = Sub-Store Container
 
 [Service]
 Restart = on-failure
+RestartSec = 10s
+
+ConfigurationDirectory = sub-store
 StateDirectory = sub-store
 
 [Container]

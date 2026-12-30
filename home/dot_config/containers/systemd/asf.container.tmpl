@@ -6,9 +6,9 @@ After=network-online.target
 
 [Service]
 Restart=on-failure
-RestartSec=10
-TimeoutStartSec=900
-TimeoutStopSec=90
+RestartSec = 10s
+
+ConfigurationDirectory = asf
 
 [Container]
 ContainerName=asf
@@ -16,8 +16,10 @@ Image=docker.io/justarchi/archisteamfarm
 AutoUpdate=registry
 
 UserNS=keep-id
+
 Environment=ASF_UID=%U
 
-Volume={{ env "XDG_CONFIG_HOME" }}/asf:/app/config:Z
 PublishPort = 0.0.0.0:{{ .ports.asf }}:1242
 PublishPort = [::]:{{ .ports.asf }}:1242
+
+Volume={{ env "XDG_CONFIG_HOME" }}/asf:/app/config:Z
