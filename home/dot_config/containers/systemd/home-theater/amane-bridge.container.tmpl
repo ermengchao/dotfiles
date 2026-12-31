@@ -15,6 +15,7 @@ Image = ghcr.io/ermengchao/amane-bridge:latest
 AutoUpdate = registry
 
 UserNS = keep-id
+User = {{ .chezmoi.uid }}:{{ .chezmoi.gid }}
 RunInit = true
 PodmanArgs = --http-proxy=false
 
@@ -33,7 +34,7 @@ Network = bridge
 PublishPort = 0.0.0.0:{{ .ports.amane_bridge }}:8080/tcp
 PublishPort = [::]:{{ .ports.amane_bridge }}:8080/tcp
 
-Volume = %S/amane-bridge:/data
+Volume = {{ env "XDG_STATE_HOME" }}/amane-bridge:/data
 
 HealthCmd = bun -e "fetch('http://127.0.0.1:8080/v4/scene/search').then(r => process.exit(r.ok ? 0 : 1))"
 HealthInterval = 30s

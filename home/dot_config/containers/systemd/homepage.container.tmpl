@@ -1,0 +1,22 @@
+[Unit]
+Description = Homepage Dashboard
+
+[Service]
+Restart = on-failure
+RestartSec = 10s
+ConfigurationDirectory = homepage
+
+[Container]
+ContainerName = homepage
+Image = ghcr.io/gethomepage/homepage:latest
+AutoUpdate = registry
+
+Environment = HOMEPAGE_ALLOWED_HOSTS=mac-mini.{{ .tailnet }}:{{ .ports.homepage }}
+Network = bridge
+PublishPort = 0.0.0.0:{{ .ports.homepage }}:3000
+PublishPort = [::]:{{ .ports.homepage }}:3000
+
+Volume = {{ env "XDG_CONFIG_HOME" }}/homepage:/app/config
+
+[Quadlet]
+DefaultDependencies = false

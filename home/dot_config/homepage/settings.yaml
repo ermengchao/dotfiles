@@ -1,0 +1,28 @@
+title: Mac mini
+language: en
+color: slate
+target: _blank
+headerStyle: clean
+statusStyle: basic
+hideVersion: true
+disableUpdateCheck: true
+
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: true
+  hideVisitURL: true
+  mobileButtonPosition: top-right
+
+layout:
+  Media:
+    style: row
+    columns: 2
+  Downloads:
+    style: row
+    columns: 2
+  Network:
+    style: row
+    columns: 2
+  Tools:
+    style: row
+    columns: 2

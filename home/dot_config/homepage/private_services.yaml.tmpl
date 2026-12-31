@@ -1,0 +1,92 @@
+{{- $public := printf "http://mac-mini.%s" .tailnet -}}
+{{- $internal := "http://host.containers.internal" -}}
+{{- $password := onepasswordRead .passwordRef -}}
+- Media:
+    - Jellyfin:
+        icon: jellyfin.svg
+        href: {{ $public }}:{{ .ports.jellyfin_http }}/
+        siteMonitor: {{ $internal }}:{{ .ports.jellyfin_http }}/health
+        widget:
+          type: jellyfin
+          url: {{ $internal }}:{{ .ports.jellyfin_http }}
+          key: {{ onepasswordRead "op://Development/Jellyfin/api key" | toJson }}
+          version: 2
+          enableBlocks: true
+          enableNowPlaying: false
+          enableMediaControl: false
+          fields: [movies, series, episodes, songs]
+    - MoviePilot:
+        icon: mdi-movie-search-outline
+        href: {{ $public }}:{{ .ports.moviepilot_nginx }}/
+        siteMonitor: {{ $internal }}:{{ .ports.moviepilot_nginx }}/
+        description: Media automation
+    - Amane:
+        icon: mdi-filmstrip
+        href: {{ $public }}:{{ .ports.amane }}/
+        siteMonitor: {{ $internal }}:{{ .ports.amane }}/
+        description: Library metadata
+    - IPTV:
+        icon: mdi-television-play
+        href: {{ $public }}:{{ .ports.rtp2httpd }}/player
+        siteMonitor: {{ $internal }}:{{ .ports.rtp2httpd }}/status
+        description: Live TV via rtp2httpd
+
+- Downloads:
+    - qBittorrent:
+        icon: qbittorrent.svg
+        href: {{ $public }}:{{ .ports.qbittorrent.webui }}/
+        siteMonitor: {{ $internal }}:{{ .ports.qbittorrent.webui }}/
+        widget:
+          type: qbittorrent
+          url: {{ $internal }}:{{ .ports.qbittorrent.webui }}
+          username: {{ .username | toJson }}
+          password: {{ $password | toJson }}
+          fields: [download, upload, leech, seed]
+    - qBittorrent Farming:
+        icon: qbittorrent.svg
+        href: {{ $public }}:{{ .ports.qbittorrent_farming.webui }}/
+        siteMonitor: {{ $internal }}:{{ .ports.qbittorrent_farming.webui }}/
+        widget:
+          type: qbittorrent
+          url: {{ $internal }}:{{ .ports.qbittorrent_farming.webui }}
+          username: {{ .username | toJson }}
+          password: {{ $password | toJson }}
+          fields: [download, upload, leech, seed]
+    - Prowlarr:
+        icon: prowlarr.svg
+        href: {{ $public }}:{{ .ports.prowlarr }}/
+        siteMonitor: {{ $internal }}:{{ .ports.prowlarr }}/ping
+        widget:
+          type: prowlarr
+          url: {{ $internal }}:{{ .ports.prowlarr }}
+          key: {{ onepasswordRead "op://Development/Prowlarr/api key" | toJson }}
+          fields: [numberOfQueries, numberOfGrabs]
+    - Whisparr:
+        icon: mdi-movie-open-outline
+        href: {{ $public }}:{{ .ports.whisparr }}/
+        siteMonitor: {{ $internal }}:{{ .ports.whisparr }}/ping
+        description: Collection management
+
+- Network:
+    - YACD:
+        icon: mdi-lan
+        href: {{ $public }}:{{ .ports.yacd }}/
+        siteMonitor: {{ $internal }}:{{ .ports.yacd }}/
+        description: Proxy dashboard
+    - Sub-Store:
+        icon: mdi-source-branch
+        href: {{ $public }}:{{ .ports.sub_store }}/
+        siteMonitor: {{ $internal }}:{{ .ports.sub_store }}/
+        description: Proxy subscriptions
+
+- Tools:
+    - Open WebUI:
+        icon: mdi-chat-outline
+        href: {{ $public }}:{{ .ports.open_webui }}/
+        siteMonitor: {{ $internal }}:{{ .ports.open_webui }}/health
+        description: AI chat
+    - ArchiSteamFarm:
+        icon: mdi-steam
+        href: {{ $public }}:{{ .ports.asf }}/
+        siteMonitor: {{ $internal }}:{{ .ports.asf }}/
+        description: Steam account automation

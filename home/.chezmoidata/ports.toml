@@ -5,6 +5,8 @@ vnc = 5900
 proxy.http = 8080
 proxy.socks = 1080
 
+homepage = 1024
+
 # Proxy
 yacd = 2000
 clash_api = 2001

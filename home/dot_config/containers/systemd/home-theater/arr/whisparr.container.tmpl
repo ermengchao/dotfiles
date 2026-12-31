@@ -30,8 +30,7 @@ PublishPort = 0.0.0.0:{{ .ports.whisparr }}:6969/tcp
 PublishPort = [::]:{{ .ports.whisparr }}:6969/tcp
 
 Volume = {{ env "XDG_CONFIG_HOME" }}/whisparr:/config
-# Map qBittorrent's /downloads/ to /media/downloads/qbittorrent/ in Whisparr.
-Volume = {{ .paths.media }}:/media
+Volume = {{ .paths.media }}/Adult:/media
 
 [Quadlet]
 DefaultDependencies = false

@@ -29,7 +29,7 @@ PublishPort = 0.0.0.0:{{ .ports.amane }}:{{ .ports.amane }}/tcp
 PublishPort = [::]:{{ .ports.amane }}:{{ .ports.amane }}/tcp
 
 Volume = {{ env "XDG_CONFIG_HOME" }}/amane:/data
-Volume = {{ .paths.media }}/adult:/media
+Volume = {{ .paths.media }}/Adult:/media
 
 HealthCmd = python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:{{ .ports.amane }}/api/health')"
 HealthInterval = 30s
