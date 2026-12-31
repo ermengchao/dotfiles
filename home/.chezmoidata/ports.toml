@@ -55,6 +55,7 @@ qbittorrent_farming.torrenting = 3067
 
 # AI
 open_webui = 4000
+llama_cpp = 4008
 
 # FRP
 frp.server = 5000
