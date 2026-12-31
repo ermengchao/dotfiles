@@ -30,7 +30,7 @@ PublishPort = 0.0.0.0:{{ .ports.whisparr }}:6969/tcp
 PublishPort = [::]:{{ .ports.whisparr }}:6969/tcp
 
 Volume = {{ env "XDG_CONFIG_HOME" }}/whisparr:/config
-Volume = {{ .paths.media }}/Adult:/media
+Volume = {{ .paths.media }}:/media
 
 [Quadlet]
 DefaultDependencies = false
