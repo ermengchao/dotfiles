@@ -75,7 +75,6 @@ brews = [
 
 casks = [
   "aldente",
-  "bartender",
   "betterdisplay",
   "chatgpt",
   "cleanmymac",
@@ -94,6 +93,7 @@ casks = [
   "stats",
   "surge",
   "tailscale-app",
+  "thaw",
   "whatcable",
   "1password",
   "1password-cli",
@@ -205,7 +205,6 @@ brews = [
 ]
 
 casks = [
-  "bartender",
   "betterdisplay",
   "chatgpt",
   "cleanmymac",
@@ -221,6 +220,7 @@ casks = [
   "stats",
   "surge",
   "tailscale-app",
+  "thaw",
   "1password",
   "1password-cli",
 ]
